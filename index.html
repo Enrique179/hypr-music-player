@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HYpr Music Full — Reproductor local para Android estilo Hyprland</title>
+  <meta name="description" content="Reproductor de música local para Android con motor de audio en Rust, 11 visualizadores al ritmo, modo ambiente, audio 3D binaural, descargas de YouTube y mascota interactiva.">
+  <meta name="theme-color" content="#07060C">
+  <meta property="og:title" content="HYpr Music Full — Android Music Player">
+  <meta property="og:description" content="Motor de audio en Rust, visualizadores al ritmo, audio 3D binaural, descargas de YouTube y mascota chibi interactiva. Descarga el APK gratis.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232E1065'/%3E%3Cstop offset='.6' stop-color='%230D0B16'/%3E%3Cstop offset='1' stop-color='%2307060C'/%3E%3C/linearGradient%3E%3ClinearGradient id='fg' x1='.28' y1='.24' x2='.72' y2='.76'%3E%3Cstop offset='0' stop-color='%23E9E4FF'/%3E%3Cstop offset='.55' stop-color='%23B794F6'/%3E%3Cstop offset='1' stop-color='%23E879F9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='108' height='108' rx='24' fill='url(%23bg)'/%3E%3Cpath fill='%235B21B6' d='M57.2,28.4h18.4v4.6H57.2zM57.2,33h23v4.6h-23zM57.2,37.6h4.6v4.6h-4.6zM71,37.6h13.8v4.6H71zM57.2,42.2h4.6v4.6h-4.6zM75.6,42.2h9.2v4.6h-9.2zM57.2,46.8h4.6v4.6h-4.6zM80.2,46.8h4.6v4.6h-4.6zM57.2,51.4h4.6v4.6h-4.6zM57.2,56h4.6v4.6h-4.6zM38.8,60.6h13.8v4.6H38.8zM57.2,60.6h4.6v4.6h-4.6zM34.2,65.2h27.6v4.6H34.2zM34.2,69.8h27.6v4.6H34.2zM34.2,74.4h23v4.6h-23zM38.8,79h13.8v4.6H38.8z'/%3E%3Cpath fill='url(%23fg)' d='M55.2,26.4h18.4V31H55.2zM55.2,31h23v4.6h-23zM55.2,35.6h4.6v4.6h-4.6zM69,35.6h13.8v4.6H69zM55.2,40.2h4.6v4.6h-4.6zM73.6,40.2h9.2v4.6h-9.2zM55.2,44.8h4.6v4.6h-4.6zM78.2,44.8h4.6v4.6h-4.6zM55.2,49.4h4.6V54h-4.6zM55.2,54h4.6v4.6h-4.6zM36.8,58.6h13.8v4.6H36.8zM55.2,58.6h4.6v4.6h-4.6zM32.2,63.2h27.6v4.6H32.2zM32.2,67.8h27.6v4.6H32.2zM32.2,72.4h23V77h-23zM36.8,77h13.8v4.6H36.8z'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #07060C;
+      --panel: #0D0B16;
+      --panel-alt: #141024;
+      --surface: #1B1630;
+      --border-idle: #2B2447;
+      --border-soft: #1E1933;
+      --text: #EEEAFF;
+      --muted: #948BB8;
+      --violet: #C2A3FF;
+      --violet-strong: #8B5CF6;
+      --violet-deep: #5B21B6;
+      --night: #2E1065;
+      --pink: #E879F9;
+      --mint: #5EEAD4;
+      --amber: #FBBF77;
+      --danger: #FF6B8A;
+      --mono: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius: 12px;
+      --gap: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    #bg-fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 16px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Barra superior estilo Hyprland / Waybar */
+    .waybar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: rgba(13, 11, 22, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border-idle);
+      border-radius: var(--radius);
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .ws-list {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .ws-list::-webkit-scrollbar { display: none; }
+
+    .ws-chip {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--muted);
+      background: rgba(27, 22, 48, 0.65);
+      padding: 5px 10px;
+      border-radius: 7px;
+      white-space: nowrap;
+      transition: background 0.18s, color 0.18s, transform 0.15s;
+    }
+    .ws-chip:hover { color: var(--text); background: var(--surface); }
+    .ws-chip.active {
+      background: linear-gradient(135deg, #D6BCFF, var(--violet-strong), var(--pink));
+      color: var(--bg);
+      font-weight: 700;
+    }
+
+    .waybar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .fx-toggle {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--violet);
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(194, 163, 255, 0.35);
+      border-radius: 7px;
+      padding: 5px 9px;
+      cursor: pointer;
+      transition: border-color 0.18s, background 0.18s;
+      white-space: nowrap;
+    }
+    .fx-toggle:hover {
+      border-color: var(--violet);
+      background: rgba(139, 92, 246, 0.25);
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--violet);
+      white-space: nowrap;
+      padding-right: 4px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 10px var(--pink);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    /* Paneles estilo HyprPanel */
+    .panel {
+      background: rgba(13, 11, 22, 0.90);
+      border: 1.5px solid var(--border-idle);
+      border-radius: var(--radius);
+      padding: 22px;
+      position: relative;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.40);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .panel.focused {
+      border-color: transparent;
+      background:
+        linear-gradient(rgba(13, 11, 22, 0.94), rgba(13, 11, 22, 0.94)) padding-box,
+        linear-gradient(135deg, #D6BCFF, var(--violet-strong), var(--pink)) border-box;
+      box-shadow: 0 0 28px rgba(139, 92, 246, 0.22), 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+    .panel-title {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--violet);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .panel-title::before {
+      content: "";
+      width: 3px;
+      height: 14px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--violet), var(--pink));
+      display: inline-block;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+      gap: 24px;
+      align-items: center;
+      padding: 28px;
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 20px; }
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .app-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.45), 0 8px 20px rgba(0, 0, 0, 0.5);
+      border: 1.5px solid rgba(194, 163, 255, 0.45);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--mint);
+      background: rgba(94, 234, 212, 0.10);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #FFFFFF 0%, #D6BCFF 55%, #E879F9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 12px 0 18px;
+      max-width: 56ch;
+    }
+    .lead strong { color: var(--text); font-weight: 600; }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 12px 18px;
+      cursor: pointer;
+      transition: transform 0.14s, box-shadow 0.2s, border-color 0.2s, background 0.2s;
+      border: 1.5px solid var(--border-idle);
+      color: var(--text);
+      background: rgba(27, 22, 48, 0.8);
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--violet); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--violet-strong), #A855F7 55%, var(--pink));
+      color: #090612;
+      border: none;
+      padding: 13px 22px;
+      font-size: 14px;
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.45), 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 34px rgba(232, 121, 249, 0.55), 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+
+    .dl-meta {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .dl-meta span { display: inline-flex; align-items: center; gap: 5px; }
+    .dl-meta code {
+      background: var(--surface);
+      color: var(--violet);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .tags-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text);
+      background: var(--panel-alt);
+      border: 1px solid var(--border-idle);
+      border-radius: 7px;
+      padding: 5px 9px;
+    }
+    .pill.v { border-color: rgba(194, 163, 255, 0.45); color: var(--violet); }
+    .pill.p { border-color: rgba(232, 121, 249, 0.45); color: var(--pink); }
+    .pill.m { border-color: rgba(94, 234, 212, 0.45); color: var(--mint); }
+
+    /* Mockup interactivo de teléfono */
+    .phone-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .phone {
+      width: 100%;
+      max-width: 318px;
+      background: #07060C;
+      border-radius: 28px;
+      padding: 10px;
+      border: 2px solid #352B5B;
+      box-shadow:
+        0 0 0 1px rgba(194, 163, 255, 0.18),
+        0 0 42px rgba(139, 92, 246, 0.25),
+        0 24px 50px rgba(0, 0, 0, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+    .phone-screen {
+      background: radial-gradient(circle at 50% 25%, #1A1230 0%, #07060C 72%);
+      border-radius: 20px;
+      padding: 10px 9px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 478px;
+      position: relative;
+      overflow: hidden;
+    }
+    .phone-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      padding: 0 6px;
+    }
+    .phone-notch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #020105;
+      border: 1px solid #231D38;
+    }
+    .phone-bar {
+      display: flex;
+      gap: 3px;
+      background: rgba(13, 11, 22, 0.92);
+      border: 1px solid var(--border-idle);
+      border-radius: 8px;
+      padding: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .phone-bar::-webkit-scrollbar { display: none; }
+    .ptab {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: var(--muted);
+      background: rgba(27, 22, 48, 0.55);
+      border: none;
+      border-radius: 5px;
+      padding: 4px 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ptab.active {
+      background: linear-gradient(135deg, #D6BCFF, var(--violet-strong), var(--pink));
+      color: #07060C;
+      font-weight: 700;
+    }
+
+    .phone-body {
+      flex: 1;
+      background: rgba(13, 11, 22, 0.85);
+      border: 1px solid var(--border-idle);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+    #phone-viz {
+      width: 100%;
+      height: 162px;
+      border-radius: 8px;
+      display: block;
+      background: #090712;
+      border: 1px solid var(--border-soft);
+    }
+    .track-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .track-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .track-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .mood-tag {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: #F472B6;
+      background: rgba(244, 114, 182, 0.14);
+      border: 1px solid rgba(244, 114, 182, 0.4);
+      white-space: nowrap;
+    }
+    .progress-bar {
+      height: 4px;
+      border-radius: 4px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 42%;
+      background: linear-gradient(90deg, var(--violet-strong), var(--pink));
+      border-radius: 4px;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .ctrl-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-idle);
+      border-radius: 8px;
+      padding: 6px 11px;
+      cursor: pointer;
+    }
+    .ctrl-btn.play {
+      background: rgba(139, 92, 246, 0.28);
+      border-color: var(--violet);
+      color: var(--violet);
+      font-weight: 700;
+    }
+
+    .mood-grid-mini {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .mood-chip-mini {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-idle);
+      background: var(--panel-alt);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+    }
+    .mood-chip-mini.on {
+      border-color: var(--pink);
+      background: rgba(232, 121, 249, 0.16);
+      color: #fff;
+    }
+    .mood-chip-mini small { display: block; font-size: 9px; color: var(--muted); margin-top: 2px; }
+
+    .pet-picker-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .pet-opt {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 8px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border-idle);
+      background: var(--panel-alt);
+      color: var(--muted);
+      cursor: pointer;
+      text-align: center;
+    }
+    .pet-opt.on {
+      border-color: var(--violet);
+      color: var(--violet);
+      background: rgba(139, 92, 246, 0.18);
+      font-weight: 700;
+    }
+
+    /* Mascota viva dentro del teléfono */
+    .pet-stage {
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      width: 96px;
+      height: 112px;
+      cursor: pointer;
+      z-index: 5;
+    }
+    #pet-canvas {
+      width: 96px;
+      height: 112px;
+      display: block;
+    }
+    .pet-bubble {
+      position: absolute;
+      right: 6px;
+      bottom: 106px;
+      max-width: 195px;
+      background: rgba(15, 12, 27, 0.96);
+      border: 1.3px solid var(--violet);
+      border-radius: 9px;
+      padding: 6px 8px;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      line-height: 1.35;
+      color: var(--text);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 6;
+    }
+    .pet-bubble.show { opacity: 1; transform: translateY(0); }
+
+    .demo-hint {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Cuadrícula de funciones */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: rgba(20, 16, 36, 0.85);
+      border: 1px solid var(--border-idle);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.2s, transform 0.18s;
+    }
+    .card:hover {
+      border-color: var(--violet);
+      transform: translateY(-2px);
+    }
+    .card-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--mint);
+    }
+    .card h3 {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 14px;
+      color: var(--text);
+    }
+    .card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Dos columnas (mascota + ficha audio) */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 820px) { .split { grid-template-columns: 1fr; } }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 122px 1fr;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(43, 36, 71, 0.55);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row .k { color: var(--muted); }
+    .info-row .v { color: var(--text); }
+
+    .pet-modes {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .mode-item {
+      background: var(--panel-alt);
+      border: 1px solid var(--border-idle);
+      border-radius: 9px;
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .mode-item strong {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--violet);
+      display: block;
+    }
+    .mode-item span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .cost-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--pink);
+      background: rgba(232, 121, 249, 0.12);
+      border: 1px solid rgba(232, 121, 249, 0.35);
+      padding: 4px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+    .cost-chip.free {
+      color: var(--mint);
+      background: rgba(94, 234, 212, 0.10);
+      border-color: rgba(94, 234, 212, 0.35);
+    }
+
+    /* Pasos de instalación */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+    .step {
+      background: var(--panel-alt);
+      border: 1px solid var(--border-idle);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .step-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--bg);
+      background: linear-gradient(135deg, var(--violet), var(--pink));
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .step h3 {
+      margin: 0 0 6px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--text);
+    }
+    .step p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .hash-box {
+      background: #090711;
+      border: 1px solid var(--border-idle);
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .hash-val {
+      color: var(--mint);
+      word-break: break-all;
+      flex: 1;
+      min-width: 200px;
+    }
+    .copy-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--violet);
+      background: var(--surface);
+      border: 1px solid var(--border-idle);
+      border-radius: 7px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--violet); }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 4px 0;
+      border-top: 1px solid var(--border-soft);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--violet);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
+  </style>
+</head>
+<body>
+  <canvas id="bg-fx" aria-hidden="true"></canvas>
+
+  <div class="shell">
+    <!-- Barra superior estilo WorkspaceBar de la app -->
+    <nav class="waybar" aria-label="Espacios de trabajo">
+      <div class="ws-list">
+        <a class="ws-chip active" href="#inicio">1:inicio</a>
+        <a class="ws-chip" href="#funciones">2:funciones</a>
+        <a class="ws-chip" href="#mascota">3:mascota</a>
+        <a class="ws-chip" href="#audio">4:audio</a>
+        <a class="ws-chip" href="#instalar">5:instalar</a>
+      </div>
+      <div class="waybar-right">
+        <button class="fx-toggle" id="fx-btn" type="button" title="Cambiar visualizador de fondo">fx: neon ring</button>
+        <div class="status-pill"><span class="dot"></span><span id="bar-ver">v1.0.0 · 15,9 MB</span></div>
+      </div>
+    </nav>
+
+    <!-- Hero + Demo interactiva -->
+    <section class="panel focused hero" id="inicio">
+      <div>
+        <div class="brand-row">
+          <svg class="app-icon" viewBox="0 0 108 108" role="img" aria-label="Icono de HYpr Music Full">
+            <defs>
+              <linearGradient id="icon-bg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#2E1065"/>
+                <stop offset="0.6" stop-color="#0D0B16"/>
+                <stop offset="1" stop-color="#07060C"/>
+              </linearGradient>
+              <linearGradient id="icon-fg" x1="30" y1="26" x2="78" y2="82" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#E9E4FF"/>
+                <stop offset="0.55" stop-color="#B794F6"/>
+                <stop offset="1" stop-color="#E879F9"/>
+              </linearGradient>
+            </defs>
+            <rect width="108" height="108" rx="22" fill="url(#icon-bg)"/>
+            <path fill="#5B21B6" d="M57.20,28.40h18.40v4.60h-18.40zM57.20,33.00h23.00v4.60h-23.00zM57.20,37.60h4.60v4.60h-4.60zM71.00,37.60h13.80v4.60h-13.80zM57.20,42.20h4.60v4.60h-4.60zM75.60,42.20h9.20v4.60h-9.20zM57.20,46.80h4.60v4.60h-4.60zM80.20,46.80h4.60v4.60h-4.60zM57.20,51.40h4.60v4.60h-4.60zM57.20,56.00h4.60v4.60h-4.60zM38.80,60.60h13.80v4.60h-13.80zM57.20,60.60h4.60v4.60h-4.60zM34.20,65.20h27.60v4.60h-27.60zM34.20,69.80h27.60v4.60h-27.60zM34.20,74.40h23.00v4.60h-23.00zM38.80,79.00h13.80v4.60h-13.80z"/>
+            <path fill="url(#icon-fg)" d="M55.20,26.40h18.40v4.60h-18.40zM55.20,31.00h23.00v4.60h-23.00zM55.20,35.60h4.60v4.60h-4.60zM69.00,35.60h13.80v4.60h-13.80zM55.20,40.20h4.60v4.60h-4.60zM73.60,40.20h9.20v4.60h-9.20zM55.20,44.80h4.60v4.60h-4.60zM78.20,44.80h4.60v4.60h-4.60zM55.20,49.40h4.60v4.60h-4.60zM55.20,54.00h4.60v4.60h-4.60zM36.80,58.60h13.80v4.60h-13.80zM55.20,58.60h4.60v4.60h-4.60zM32.20,63.20h27.60v4.60h-27.60zM32.20,67.80h27.60v4.60h-27.60zM32.20,72.40h23.00v4.60h-23.00zM36.80,77.00h13.80v4.60h-13.80z"/>
+          </svg>
+          <div>
+            <div class="badge">● Android 8.0+ · 100% gratis · Sin cuentas</div>
+            <h1>HYpr Music Full</h1>
+          </div>
+        </div>
+
+        <p class="lead">
+          Reproductor de música local con interfaz <strong>estilo Hyprland</strong> y motor de audio nativo en <strong>Rust</strong>.
+          Trae <strong>11 visualizadores al ritmo</strong>, modo ambiente por análisis local, <strong>audio 3D binaural</strong>,
+          <strong>descargas directas de YouTube</strong> y una <strong>mascota chibi</strong> que baila con tu música y puede flotar sobre otras apps.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" id="dl-btn" href="https://github.com/Enrique179/hypr-music-player/releases/latest/download/HYprMusicFull-v1.0.0.apk">
+            ⬇ Descargar APK · v1.0.0
+          </a>
+          <a class="btn" id="releases-btn" href="https://github.com/Enrique179/hypr-music-player/releases" target="_blank" rel="noopener">
+            ◈ Todas las versiones
+          </a>
+        </div>
+
+        <div class="dl-meta">
+          <span>archivo: <code id="dl-file">HYprMusicFull-v1.0.0.apk</code></span>
+          <span>peso: <code id="dl-size">15,88 MB</code></span>
+          <span>arquitecturas: <code>arm64-v8a · x86_64</code></span>
+        </div>
+
+        <div class="tags-grid">
+          <span class="pill v">motor Rust 32-bit</span>
+          <span class="pill p">descargas YouTube (5:dl)</span>
+          <span class="pill m">mascota flotante + editor</span>
+          <span class="pill">audio 3D binaural</span>
+          <span class="pill">gapless + EQ 10 bandas</span>
+          <span class="pill">offline · tu música es tuya</span>
+        </div>
+      </div>
+
+      <!-- Teléfono interactivo con visualizador + mascota bailando -->
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-status">
+              <span>21:40</span>
+              <span class="phone-notch"></span>
+              <span>♪ 128 BPM</span>
+            </div>
+
+            <div class="phone-bar" role="tablist" aria-label="Vista previa interactiva">
+              <button class="ptab active" data-tab="play" type="button">2:play</button>
+              <button class="ptab" data-tab="mood" type="button">3:mood</button>
+              <button class="ptab" data-tab="pet" type="button">4:pet</button>
+              <button class="ptab" data-tab="3d" type="button">6:3d</button>
+            </div>
+
+            <div class="phone-body" id="phone-body">
+              <canvas id="phone-viz" width="276" height="162"></canvas>
+
+              <div id="tab-play">
+                <div class="track-meta">
+                  <div>
+                    <div class="track-title">Midnight Neon Drive</div>
+                    <div class="track-sub">HYpr Audio Engine · 48 kHz</div>
+                  </div>
+                  <span class="mood-tag">● movida</span>
+                </div>
+                <div class="progress-bar" style="margin: 8px 0;"><div class="progress-fill" id="demo-prog"></div></div>
+                <div class="controls">
+                  <button class="ctrl-btn" id="demo-prev" type="button">⏮</button>
+                  <button class="ctrl-btn play" id="demo-toggle" type="button">⏸ pausa</button>
+                  <button class="ctrl-btn" id="demo-next" type="button">⏭</button>
+                </div>
+              </div>
+
+              <div id="tab-mood" hidden>
+                <div class="track-sub" style="margin-bottom:6px;">Combina ánimos calculados en tu teléfono:</div>
+                <div class="mood-grid-mini">
+                  <button class="mood-chip-mini on" type="button">● movida<small>pulso y energía</small></button>
+                  <button class="mood-chip-mini" type="button">● intensa<small>graves y potencia</small></button>
+                  <button class="mood-chip-mini" type="button">● melódica<small>armónica y clara</small></button>
+                  <button class="mood-chip-mini" type="button">● tranquila<small>suave y espaciosa</small></button>
+                </div>
+              </div>
+
+              <div id="tab-pet" hidden>
+                <div class="track-sub" style="margin-bottom:6px;">Prueba cambiar la mascota en vivo:</div>
+                <div class="pet-picker-mini">
+                  <button class="pet-opt on" data-look="bufanda" type="button">bufanda</button>
+                  <button class="pet-opt" data-look="gorro" type="button">gorro</button>
+                  <button class="pet-opt" data-look="celeste" type="button">celeste</button>
+                </div>
+                <div class="track-sub" style="margin-top:8px;">Toca a la mascota abajo para hacerla saltar y hablar.</div>
+              </div>
+
+              <div id="tab-3d" hidden>
+                <div class="track-title" style="font-size:11px;">Escena binaural 4 stems</div>
+                <div class="track-sub">Voz · Batería · Bajo · Resto girando alrededor de tus auriculares en tiempo real.</div>
+              </div>
+
+              <div class="pet-bubble" id="pet-bubble">¡Hola! Tócame o cambia de pestaña ♪</div>
+              <div class="pet-stage" id="pet-stage" title="Toca a la mascota">
+                <canvas id="pet-canvas" width="192" height="224"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-hint">↑ vista previa interactiva · cambia pestañas o toca la mascota</div>
+      </div>
+    </section>
+
+    <!-- Funciones principales -->
+    <section class="panel" id="funciones">
+      <h2 class="panel-title">[funciones]</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="card-kicker">01 · motor nativo Rust</span>
+          <h3>Sonido limpio a 32 bits</h3>
+          <p>Decodificación con <strong>symphonia + libopus</strong> (MP3, FLAC, WAV, M4A/AAC, ALAC, OGG, Opus, AIFF, MKV), remuestreo sinc de alta precisión, reproducción <strong>gapless</strong> sin silencios, claridad DSP, ecualizador de 10 bandas y limitador lookahead.</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker">02 · 5:dl integrado</span>
+          <h3>Descargas de YouTube</h3>
+          <p>Pega cualquier enlace o usa <strong>Compartir</strong> directo desde YouTube. Guarda el audio original (Opus/AAC) sin recodificar ni perder calidad, con carátula y metadatos escritos automáticamente.</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker">03 · 4:pet interactiva</span>
+          <h3>Mascota que baila y flota</h3>
+          <p>Un chibi animado en tiempo real al compás de la canción que comenta lo que pasa, juega con los botones y puede <strong>flotar sobre otras apps</strong> con cierre rápido arrastrando hacia abajo.</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker">04 · 3:mood local</span>
+          <h3>Modo ambiente automático</h3>
+          <p>Analiza tu música offline en el teléfono y clasifica en <strong>6 ánimos</strong> (triste, melódica, movida, tranquila, alegre, intensa). Combina varios a la vez y deja que la cola se rellene sola.</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker">05 · 6:3d auriculares</span>
+          <h3>Audio 3D binaural</h3>
+          <p>Separa cada pista en 4 stems por señal (<strong>voz, batería, bajo y resto</strong>) y te permite arrastrar cada orbe en un radar 360° con reverberación de sala en vivo.</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker">06 · 11 visualizadores</span>
+          <h3>Fondo y notificación al ritmo</h3>
+          <p>Estilos pixel art, anime y neón (<em>neon ring, synthwave, anime sakura, pixel city, glitch wave</em>…) con fundido suave y animación directa en la notificación y pantalla de bloqueo.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Estudio de mascota + Ficha técnica de audio -->
+    <div class="split">
+      <section class="panel" id="mascota">
+        <h2 class="panel-title">[4:pet · estudio de mascota]</h2>
+        <p style="margin:0 0 12px; font-size:13.5px; color:var(--muted);">
+          Empiezas gratis con <strong>bufanda</strong>, <strong>gorro</strong> y <strong>celeste</strong>, más 1 ranura en tu galería (ampliable hasta 6 con monedas ganadas escuchando música o entrando cada día — <strong>sin compras con dinero real</strong>).
+        </p>
+        <div class="pet-modes">
+          <div class="mode-item">
+            <div>
+              <strong>3 mascotas de serie</strong>
+              <span>Bufanda, Gorro y Celeste listos desde el primer minuto.</span>
+            </div>
+            <span class="cost-chip free">gratis</span>
+          </div>
+          <div class="mode-item">
+            <div>
+              <strong>Mascota en código (PetScript)</strong>
+              <span>Mini-lenguaje creativo con curvas Bézier, tutorial de 6 pasos y animaciones automáticas.</span>
+            </div>
+            <span class="cost-chip">50 ◎</span>
+          </div>
+          <div class="mode-item">
+            <div>
+              <strong>Creador por partes + Foto→Chibi</strong>
+              <span>Combina peinados, ropa, accesorios y colores, o parte de una foto offline en &lt;1 s.</span>
+            </div>
+            <span class="cost-chip">90 ◎</span>
+          </div>
+          <div class="mode-item">
+            <div>
+              <strong>Imagen propia con recorte</strong>
+              <span>Recorte automático de fondo + goma/restaurar con zoom y borde tipo sticker.</span>
+            </div>
+            <span class="cost-chip">120 ◎</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="audio">
+        <h2 class="panel-title">[audio y especificaciones]</h2>
+        <div class="info-row"><span class="k">decodificación</span><span class="v">symphonia + libopus (motor Rust nativo)</span></div>
+        <div class="info-row"><span class="k">formatos</span><span class="v">mp3 · flac · wav · m4a/aac · alac · ogg · opus · aiff · mkv</span></div>
+        <div class="info-row"><span class="k">proceso DSP</span><span class="v">float 32 bits · claridad DSP · EQ 10 bandas · limitador lookahead</span></div>
+        <div class="info-row"><span class="k">nivelación</span><span class="v">EBU R128 opcional: sube pistas bajitas sin bajar las fuertes</span></div>
+        <div class="info-row"><span class="k">conversión</span><span class="v">remuestreo sinc · mezcla ITU 5.1→estéreo · gapless</span></div>
+        <div class="info-row"><span class="k">requisitos</span><span class="v">Android 8.0+ (API 26) · ARM64 / x86_64</span></div>
+        <div class="info-row"><span class="k">paquete</span><span class="v">com.enrique179.hyprmusicplayer.full</span></div>
+        <div class="info-row"><span class="k">privacidad</span><span class="v">sin cuentas ni servidores propios; tu música no sale del teléfono</span></div>
+      </section>
+    </div>
+
+    <!-- Instalación y verificación -->
+    <section class="panel" id="instalar">
+      <h2 class="panel-title">[cómo instalar en Android]</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">paso 1</span>
+          <h3>Descarga el APK</h3>
+          <p>Pulsa el botón <strong>Descargar APK</strong> arriba para bajar <code>HYprMusicFull-v1.0.0.apk</code> directamente desde GitHub Releases.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">paso 2</span>
+          <h3>Permite instalar apps</h3>
+          <p>Al tocar el archivo en <em>Descargas</em>, Android te pedirá habilitar <em>«Instalar aplicaciones desconocidas»</em> para tu navegador (es el aviso normal fuera de Play Store).</p>
+        </div>
+        <div class="step">
+          <span class="step-num">paso 3</span>
+          <h3>Concede acceso a música</h3>
+          <p>Abre <strong>HYpr Music Full</strong>, acepta el permiso de lectura de audio local y listo: tu biblioteca, visualizadores y mascota arrancan al instante.</p>
+        </div>
+      </div>
+
+      <div class="hash-box">
+        <span style="color:var(--muted);">SHA-256 (v1.0.0):</span>
+        <span class="hash-val" id="sha-val">7f26ed36238219e0be857b54204f5a8b3d1115dd200d6e1d36cbd015c3f2f1f5</span>
+        <button class="copy-btn" id="copy-sha" type="button">copiar</button>
+      </div>
+      <p style="margin:10px 0 0; font-family:var(--mono); font-size:11px; color:var(--muted);">
+        Tip: si usas <strong>Obtainium</strong> en Android, añade <code>https://github.com/Enrique179/hypr-music-player</code> para recibir futuras actualizaciones automáticamente.
+      </p>
+    </section>
+
+    <footer>
+      <span>HYpr Music Player · hecho con Rust + Kotlin/Compose</span>
+      <div class="footer-links">
+        <a href="https://github.com/Enrique179/hypr-music-player/releases" target="_blank" rel="noopener">releases</a>
+        <a href="https://enrique179.github.io/hypr-music-player-privacy/" target="_blank" rel="noopener">política de privacidad</a>
+        <a href="mailto:hyprmusicplayer@gmail.com">hyprmusicplayer@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // 1. Auto-actualizar enlace y peso desde el último GitHub Release (con fallback seguro a v1.0.0)
+      fetch("https://api.github.com/repos/Enrique179/hypr-music-player/releases/latest")
+        .then(r => r.ok ? r.json() : null)
+        .then(rel => {
+          if (!rel || !rel.assets) return;
+          const apk = rel.assets.find(a => a.name && a.name.endsWith(".apk"));
+          if (!apk) return;
+          const ver = rel.tag_name || "v1.0.0";
+          const mb = (apk.size / (1024 * 1024)).toFixed(2).replace(".", ",");
+          const dlBtn = document.getElementById("dl-btn");
+          dlBtn.href = apk.browser_download_url;
+          dlBtn.textContent = `⬇ Descargar APK · ${ver}`;
+          document.getElementById("dl-file").textContent = apk.name;
+          document.getElementById("dl-size").textContent = `${mb} MB`;
+          document.getElementById("bar-ver").textContent = `${ver} · ${mb} MB`;
+        })
+        .catch(() => {});
+
+      // 2. Copiar SHA-256
+      const copyBtn = document.getElementById("copy-sha");
+      copyBtn.addEventListener("click", () => {
+        const txt = document.getElementById("sha-val").textContent.trim();
+        navigator.clipboard?.writeText(txt).then(() => {
+          copyBtn.textContent = "✓ copiado";
+          setTimeout(() => { copyBtn.textContent = "copiar"; }, 1800);
+        });
+      });
+
+      // 3. Estado activo en barra superior al hacer scroll
+      const wsLinks = Array.from(document.querySelectorAll(".ws-chip"));
+      const sections = wsLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+      const onScroll = () => {
+        const y = window.scrollY + 130;
+        let current = sections[0];
+        for (const s of sections) { if (s.offsetTop <= y) current = s; }
+        wsLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${current.id}`));
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      // 4. Fondo animado estilo visualizadores de HYpr Music
+      const bgCanvas = document.getElementById("bg-fx");
+      const bgCtx = bgCanvas.getContext("2d");
+      const fxModes = ["neon ring", "synthwave", "pixel eq", "off"];
+      let fxIdx = reducedMotion ? 3 : 0;
+      const fxBtn = document.getElementById("fx-btn");
+      fxBtn.textContent = `fx: ${fxModes[fxIdx]}`;
+      fxBtn.addEventListener("click", () => {
+        fxIdx = (fxIdx + 1) % fxModes.length;
+        fxBtn.textContent = `fx: ${fxModes[fxIdx]}`;
+        if (fxModes[fxIdx] === "off") bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      });
+
+      const resizeBg = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        bgCanvas.width = Math.floor(window.innerWidth * dpr);
+        bgCanvas.height = Math.floor(window.innerHeight * dpr);
+        bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resizeBg();
+      window.addEventListener("resize", resizeBg);
+
+      // 5. Demo interactiva del teléfono (visualizador + pestañas + mascota)
+      const phoneCanvas = document.getElementById("phone-viz");
+      const pCtx = phoneCanvas.getContext("2d");
+      const petCanvas = document.getElementById("pet-canvas");
+      const cCtx = petCanvas.getContext("2d");
+      const bubbleEl = document.getElementById("pet-bubble");
+      const progEl = document.getElementById("demo-prog");
+
+      let playing = !reducedMotion;
+      let activeTab = "play";
+      let petLook = "bufanda";
+      let jumpUntil = 0;
+      let bubbleTimer = 0;
+
+      const demoTracks = [
+        { title: "Midnight Neon Drive", sub: "HYpr Audio Engine · 48 kHz", mood: "● movida", color: "#F472B6" },
+        { title: "Velvet Rain (FLAC)", sub: "Claridad DSP · Gapless", mood: "● melódica", color: "#B794F6" },
+        { title: "808 Sub Gravity", sub: "Limitador Lookahead · 32-bit", mood: "● intensa", color: "#FB7185" },
+      ];
+      let trackIdx = 0;
+
+      const showBubble = (msg) => {
+        bubbleEl.textContent = msg;
+        bubbleEl.classList.add("show");
+        clearTimeout(bubbleTimer);
+        bubbleTimer = setTimeout(() => bubbleEl.classList.remove("show"), 3200);
+      };
+      setTimeout(() => showBubble("¡Hola! Tócame o prueba las pestañas ♪"), 900);
+
+      const syncTrack = () => {
+        const tr = demoTracks[trackIdx];
+        document.querySelector(".track-title").textContent = tr.title;
+        document.querySelector(".track-sub").textContent = tr.sub;
+        const tag = document.querySelector(".mood-tag");
+        tag.textContent = tr.mood;
+        tag.style.color = tr.color;
+        tag.style.borderColor = tr.color;
+      };
+
+      const toggleBtn = document.getElementById("demo-toggle");
+      toggleBtn.addEventListener("click", () => {
+        playing = !playing;
+        toggleBtn.textContent = playing ? "⏸ pausa" : "▶ sonar";
+        showBubble(playing ? "¡Ese ritmo sí que prende!" : "Pausa rápida… me quedo descansando.");
+      });
+      document.getElementById("demo-prev").addEventListener("click", () => {
+        trackIdx = (trackIdx + demoTracks.length - 1) % demoTracks.length;
+        syncTrack();
+        showBubble(`Sonando: ${demoTracks[trackIdx].title}`);
+      });
+      document.getElementById("demo-next").addEventListener("click", () => {
+        trackIdx = (trackIdx + 1) % demoTracks.length;
+        syncTrack();
+        showBubble(`¡Siguiente! ${demoTracks[trackIdx].title}`);
+      });
+
+      document.querySelectorAll(".ptab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.dataset.tab;
+          document.querySelectorAll(".ptab").forEach(b => b.classList.toggle("active", b === btn));
+          ["play", "mood", "pet", "3d"].forEach(t => {
+            document.getElementById(`tab-${t}`).hidden = t !== activeTab;
+          });
+          const lines = {
+            play: "¡Visualizador a 60 fps al compás!",
+            mood: "Combina varios ánimos sin subir nada a la nube.",
+            pet: "¡Elige mi estilo o crea uno nuevo en la app!",
+            "3d": "Con auriculares mueves voz, batería y bajo en 360°.",
+          };
+          showBubble(lines[activeTab]);
+        });
+      });
+
+      document.querySelectorAll(".mood-chip-mini").forEach(c => {
+        c.addEventListener("click", () => c.classList.toggle("on"));
+      });
+
+      document.querySelectorAll(".pet-opt").forEach(opt => {
+        opt.addEventListener("click", () => {
+          petLook = opt.dataset.look;
+          document.querySelectorAll(".pet-opt").forEach(o => o.classList.toggle("on", o === opt));
+          jumpUntil = performance.now() + 700;
+          const greet = {
+            bufanda: "¡Bufanda lista para bailar!",
+            gorro: "¡Con gorro y hoodie al ritmo!",
+            celeste: "Celeste lista · hecha en PetScript ♪",
+          };
+          showBubble(greet[petLook]);
+        });
+      });
+
+      const pokeLines = [
+        "¡Eh, cosquillas! ♪",
+        "En Android puedo flotar sobre otras apps.",
+        "¿Descargamos algo desde 5:dl?",
+        "¡Los brazos arriba sí se ven bien ahora!",
+        "¡Sube el volumen, este tema promete!",
+      ];
+      let pokeIdx = 0;
+      document.getElementById("pet-stage").addEventListener("click", () => {
+        jumpUntil = performance.now() + 750;
+        showBubble(pokeLines[pokeIdx++ % pokeLines.length]);
+      });
+
+      // Dibujo del chibi en Canvas (fiel a PetRenderer.kt)
+      const looks = {
+        bufanda: { hair: "#1F1A24", skin: "#FFE0C8", top: "#7B5E4B", pants: "#F3EDE2", accent: "#D93838", extra: "scarf", eye: "#4B2E6B" },
+        gorro:   { hair: "#3A2820", skin: "#F7D3B5", top: "#EAB308", pants: "#2D5A88", accent: "#0D9488", extra: "beanie", eye: "#3B2F2F" },
+        celeste: { hair: "#E5F3FF", skin: "#FFF0E5", top: "#F8FAFC", pants: "#1E293B", accent: "#38BDF8", extra: "ribbon", eye: "#2563EB" },
+      };
+
+      function drawChibi(t, beat, now) {
+        const w = petCanvas.width, h = petCanvas.height;
+        cCtx.clearRect(0, 0, w, h);
+        const lk = looks[petLook];
+        const jumping = now < jumpUntil;
+        const lift = jumping
+          ? Math.sin(((jumpUntil - now) / 750) * Math.PI) * 24
+          : (playing ? Math.abs(Math.sin(t * 4.2)) * 8 + beat * 6 : 0);
+        const sway = playing ? Math.sin(t * 2.1) * 5 : Math.sin(t * 1.1) * 1.5;
+        const armAng = jumping ? 2.55 : (playing ? 1.75 + Math.sin(t * 4.2) * 0.75 : 0.35 + Math.sin(t * 1.4) * 0.08);
+        const armRaised = armAng > 1.55;
+
+        cCtx.save();
+        // Sombra
+        const air = Math.min(1, lift / 26);
+        cCtx.fillStyle = `rgba(0,0,0,${0.32 * (1 - air * 0.5)})`;
+        cCtx.beginPath();
+        cCtx.ellipse(w / 2, h - 18, 28 * (1 - air * 0.35), 6, 0, 0, Math.PI * 2);
+        cCtx.fill();
+
+        cCtx.translate(w / 2 + sway, h - 22 - lift);
+        const u = 11.5;
+
+        const drawArm = (side, ang) => {
+          const sx = side * 1.45 * u, sy = -4.5 * u;
+          const ex = sx + side * Math.sin(ang) * 1.15 * u;
+          const ey = sy + Math.cos(ang) * 1.15 * u;
+          const hx = ex + side * Math.sin(ang + 0.25) * 1.2 * u;
+          const hy = ey + Math.cos(ang + 0.25) * 1.2 * u;
+          cCtx.lineCap = "round";
+          cCtx.strokeStyle = lk.top;
+          cCtx.lineWidth = 1.0 * u;
+          cCtx.beginPath(); cCtx.moveTo(sx, sy); cCtx.lineTo(hx, hy); cCtx.stroke();
+          cCtx.fillStyle = lk.skin;
+          cCtx.beginPath(); cCtx.arc(hx, hy, 0.56 * u, 0, Math.PI * 2); cCtx.fill();
+        };
+
+        // Piernas
+        const legSwing = playing ? Math.sin(t * 4.2) * 4 : 0;
+        cCtx.lineCap = "round";
+        cCtx.strokeStyle = lk.pants;
+        cCtx.lineWidth = 1.1 * u;
+        cCtx.beginPath(); cCtx.moveTo(-0.85 * u, -2.3 * u); cCtx.lineTo(-0.85 * u - legSwing * 0.3, -0.5 * u); cCtx.stroke();
+        cCtx.beginPath(); cCtx.moveTo(0.85 * u, -2.3 * u); cCtx.lineTo(0.85 * u + legSwing * 0.3, -0.5 * u); cCtx.stroke();
+
+        // Torso
+        cCtx.fillStyle = lk.top;
+        cCtx.beginPath();
+        cCtx.roundRect(-1.7 * u, -4.9 * u, 3.4 * u, 2.8 * u, 0.9 * u);
+        cCtx.fill();
+
+        // Brazos bajados detrás de la cabeza
+        if (!armRaised) { drawArm(-1, armAng); drawArm(1, armAng); }
+
+        // Pelo trasero
+        cCtx.fillStyle = lk.hair;
+        cCtx.beginPath();
+        cCtx.ellipse(0, -7.5 * u, 3.4 * u, 3.1 * u, 0, 0, Math.PI * 2);
+        cCtx.fill();
+        if (lk.extra === "ribbon") {
+          cCtx.fillStyle = "#BAE6FD";
+          cCtx.beginPath();
+          cCtx.ellipse(0, -5.2 * u, 3.5 * u, 2.2 * u, 0, 0, Math.PI * 2);
+          cCtx.fill();
+        }
+
+        // Cabeza
+        cCtx.fillStyle = lk.skin;
+        cCtx.beginPath();
+        cCtx.ellipse(0, -7.4 * u, 2.95 * u, 2.6 * u, 0, 0, Math.PI * 2);
+        cCtx.fill();
+
+        // Ojos + rubor + boca
+        const happy = playing || jumping;
+        cCtx.fillStyle = "rgba(255, 138, 158, 0.45)";
+        cCtx.beginPath(); cCtx.ellipse(-1.8 * u, -6.5 * u, 0.6 * u, 0.35 * u, 0, 0, Math.PI * 2); cCtx.fill();
+        cCtx.beginPath(); cCtx.ellipse(1.8 * u, -6.5 * u, 0.6 * u, 0.35 * u, 0, 0, Math.PI * 2); cCtx.fill();
+
+        if (happy && Math.sin(t * 1.4) > 0.35) {
+          cCtx.strokeStyle = "#24181C";
+          cCtx.lineWidth = 2.6;
+          [-1.15, 1.15].forEach(sx => {
+            cCtx.beginPath();
+            cCtx.arc(sx * u, -7.2 * u, 0.55 * u, Math.PI * 1.15, Math.PI * 1.85);
+            cCtx.stroke();
+          });
+        } else {
+          [-1.15, 1.15].forEach(sx => {
+            cCtx.fillStyle = "#fff";
+            cCtx.beginPath(); cCtx.ellipse(sx * u, -7.35 * u, 0.58 * u, 0.68 * u, 0, 0, Math.PI * 2); cCtx.fill();
+            cCtx.fillStyle = lk.eye;
+            cCtx.beginPath(); cCtx.arc(sx * u, -7.3 * u, 0.42 * u, 0, Math.PI * 2); cCtx.fill();
+            cCtx.fillStyle = "#fff";
+            cCtx.beginPath(); cCtx.arc(sx * u + 0.16 * u, -7.5 * u, 0.15 * u, 0, Math.PI * 2); cCtx.fill();
+          });
+        }
+        cCtx.strokeStyle = "#5B3238";
+        cCtx.lineWidth = 2.2;
+        cCtx.beginPath();
+        cCtx.arc(0, -6.3 * u, 0.42 * u, 0.15 * Math.PI, 0.85 * Math.PI);
+        cCtx.stroke();
+
+        // Flequillo
+        cCtx.fillStyle = lk.hair;
+        cCtx.beginPath();
+        cCtx.arc(0, -8.5 * u, 3.1 * u, Math.PI * 0.95, Math.PI * 2.05);
+        cCtx.lineTo(2.0 * u, -8.1 * u);
+        cCtx.lineTo(0.8 * u, -8.8 * u);
+        cCtx.lineTo(0, -8.0 * u);
+        cCtx.lineTo(-1.0 * u, -8.8 * u);
+        cCtx.lineTo(-2.1 * u, -8.1 * u);
+        cCtx.closePath();
+        cCtx.fill();
+
+        // Accesorios de cabeza
+        if (lk.extra === "beanie") {
+          cCtx.fillStyle = lk.accent;
+          cCtx.beginPath();
+          cCtx.arc(0, -9.0 * u, 3.15 * u, Math.PI, 0);
+          cCtx.fill();
+          cCtx.fillRect(-3.25 * u, -9.2 * u, 6.5 * u, 0.75 * u);
+        } else if (lk.extra === "ribbon") {
+          cCtx.fillStyle = lk.accent;
+          cCtx.beginPath();
+          cCtx.ellipse(2.3 * u, -10.0 * u, 0.85 * u, 0.42 * u, -0.45, 0, Math.PI * 2);
+          cCtx.fill();
+        }
+
+        // Brazos alzados DELANTE de la cabeza (fiel al fix real de PetRenderer.kt)
+        if (armRaised) { drawArm(-1, armAng); drawArm(1, armAng); }
+
+        // Bufanda encima del hombro
+        if (lk.extra === "scarf") {
+          cCtx.fillStyle = lk.accent;
+          cCtx.beginPath();
+          cCtx.roundRect(-2.0 * u, -5.0 * u, 4.0 * u, 0.95 * u, 0.45 * u);
+          cCtx.fill();
+          cCtx.beginPath();
+          cCtx.roundRect(1.0 * u, -4.5 * u, 0.85 * u, 2.0 * u, 0.4 * u);
+          cCtx.fill();
+        }
+
+        cCtx.restore();
+      }
+
+      function drawPhoneViz(t, beat) {
+        const w = phoneCanvas.width, h = phoneCanvas.height;
+        pCtx.fillStyle = "#090712";
+        pCtx.fillRect(0, 0, w, h);
+
+        if (activeTab === "3d") {
+          // Radar binaural 3D con 4 stems
+          const cx = w / 2, cy = h / 2;
+          [26, 48, 68].forEach(r => {
+            pCtx.strokeStyle = "rgba(194,163,255,0.18)";
+            pCtx.lineWidth = 1;
+            pCtx.beginPath(); pCtx.arc(cx, cy, r, 0, Math.PI * 2); pCtx.stroke();
+          });
+          pCtx.fillStyle = "#EEEAFF";
+          pCtx.beginPath(); pCtx.arc(cx, cy, 6, 0, Math.PI * 2); pCtx.fill();
+          const stems = [
+            { name: "voz", col: "#C2A3FF", r: 40, a: -Math.PI / 2 + Math.sin(t * 0.7) * 0.4 },
+            { name: "bat", col: "#E879F9", r: 58, a: t * 0.55 },
+            { name: "bajo", col: "#5EEAD4", r: 52, a: t * 0.55 + 2.2 },
+            { name: "resto", col: "#FBBF77", r: 62, a: -t * 0.42 + 1.1 },
+          ];
+          stems.forEach(s => {
+            const x = cx + Math.cos(s.a) * s.r;
+            const y = cy + Math.sin(s.a) * s.r;
+            pCtx.fillStyle = s.col + "33";
+            pCtx.beginPath(); pCtx.arc(x, y, 13 + beat * 5, 0, Math.PI * 2); pCtx.fill();
+            pCtx.fillStyle = s.col;
+            pCtx.beginPath(); pCtx.arc(x, y, 6.5, 0, Math.PI * 2); pCtx.fill();
+            pCtx.fillStyle = "#EEEAFF";
+            pCtx.font = "9px monospace";
+            pCtx.textAlign = "center";
+            pCtx.fillText(s.name, x, y - 10);
+          });
+          return;
+        }
+
+        // Neon ring + barras de espectro
+        const cx = w / 2, cy = h / 2;
+        const r = 34 + beat * 11;
+        const grad = pCtx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+        grad.addColorStop(0, "#C2A3FF");
+        grad.addColorStop(0.5, "#8B5CF6");
+        grad.addColorStop(1, "#E879F9");
+        pCtx.strokeStyle = grad;
+        pCtx.lineWidth = 3;
+        pCtx.shadowColor = "#8B5CF6";
+        pCtx.shadowBlur = 14;
+        pCtx.beginPath();
+        pCtx.arc(cx, cy, r, 0, Math.PI * 2);
+        pCtx.stroke();
+        pCtx.shadowBlur = 0;
+
+        const bars = 24;
+        for (let i = 0; i < bars; i++) {
+          const ang = (i / bars) * Math.PI * 2 + t * 0.4;
+          const amp = playing ? (0.25 + 0.75 * Math.abs(Math.sin(t * 5.2 + i * 0.7))) * (10 + beat * 18) : 4;
+          const x1 = cx + Math.cos(ang) * (r + 5);
+          const y1 = cy + Math.sin(ang) * (r + 5);
+          const x2 = cx + Math.cos(ang) * (r + 5 + amp);
+          const y2 = cy + Math.sin(ang) * (r + 5 + amp);
+          pCtx.strokeStyle = i % 2 === 0 ? "#C2A3FF" : "#E879F9";
+          pCtx.lineWidth = 2.4;
+          pCtx.beginPath(); pCtx.moveTo(x1, y1); pCtx.lineTo(x2, y2); pCtx.stroke();
+        }
+      }
+
+      function drawBg(t, beat) {
+        const mode = fxModes[fxIdx];
+        if (mode === "off") return;
+        const w = window.innerWidth, h = window.innerHeight;
+        bgCtx.clearRect(0, 0, w, h);
+
+        if (mode === "neon ring") {
+          const cx = w * 0.5, cy = h * 0.36;
+          const baseR = Math.min(w, h) * 0.28;
+          for (let i = 0; i < 3; i++) {
+            const rad = baseR * (0.7 + i * 0.36) + beat * (14 + i * 8);
+            bgCtx.strokeStyle = i === 1 ? "rgba(232,121,249,0.14)" : "rgba(139,92,246,0.14)";
+            bgCtx.lineWidth = 2;
+            bgCtx.beginPath();
+            bgCtx.arc(cx, cy, rad, 0, Math.PI * 2);
+            bgCtx.stroke();
+          }
+        } else if (mode === "synthwave") {
+          const horizon = h * 0.58;
+          bgCtx.strokeStyle = "rgba(139, 92, 246, 0.16)";
+          bgCtx.lineWidth = 1;
+          for (let i = -8; i <= 8; i++) {
+            bgCtx.beginPath();
+            bgCtx.moveTo(w / 2 + i * 38, horizon);
+            bgCtx.lineTo(w / 2 + i * 240, h);
+            bgCtx.stroke();
+          }
+          const shift = (t * 28) % 36;
+          for (let y = 0; y < 12; y++) {
+            const py = horizon + Math.pow((y * 36 + shift) / 420, 1.8) * (h - horizon);
+            bgCtx.strokeStyle = "rgba(232, 121, 249, 0.14)";
+            bgCtx.beginPath(); bgCtx.moveTo(0, py); bgCtx.lineTo(w, py); bgCtx.stroke();
+          }
+        } else if (mode === "pixel eq") {
+          const cols = Math.max(12, Math.floor(w / 52));
+          const colW = w / cols;
+          for (let i = 0; i < cols; i++) {
+            const val = 0.18 + 0.55 * Math.abs(Math.sin(t * 2.4 + i * 0.65)) + beat * 0.18;
+            const blocks = Math.floor(val * 12);
+            for (let b = 0; b < blocks; b++) {
+              bgCtx.fillStyle = b > 8 ? "rgba(232,121,249,0.16)" : "rgba(139,92,246,0.13)";
+              bgCtx.fillRect(i * colW + 8, h - (b + 1) * 20, colW - 16, 13);
+            }
+          }
+        }
+      }
+
+      let prog = 28;
+      function frame(now) {
+        const t = now * 0.001;
+        const beat = playing ? Math.pow(0.5 + 0.5 * Math.cos(t * Math.PI * 2 * 2.13), 4) : 0;
+        if (playing) {
+          prog = (prog + 0.04) % 100;
+          progEl.style.width = `${prog.toFixed(1)}%`;
+        }
+        drawBg(t, beat);
+        drawPhoneViz(t, beat);
+        drawChibi(t, beat, now);
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
