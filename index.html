@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <title>HYpr Music Full — Reproductor local para Android</title>
   <meta name="description" content="Reproductor de música local para Android estilo Hyprland con motor de audio en Rust, 11 visualizadores al ritmo, modo ambiente, audio 3D binaural, descargas de YouTube y mascota interactiva.">
   <meta name="theme-color" content="#07060C">
@@ -892,14 +894,14 @@
           <a class="btn btn-primary" id="dl-btn" href="https://github.com/Enrique179/hypr-music-player/releases/latest/download/HYprMusicFull-v1.0.0.apk">
             ⬇ Descargar APK · v1.0.0
           </a>
-          <a class="btn" href="https://github.com/Enrique179/hypr-music-player/releases" target="_blank" rel="noopener">
+          <a class="btn" href="https://github.com/Enrique179/hypr-music-player/releases" target="_blank" rel="noopener noreferrer">
             ◈ Ver releases
           </a>
         </div>
 
         <div class="dl-meta">
           <div class="meta-box"><span class="mk">versión</span><span class="mv" id="dl-ver">v1.0.0</span></div>
-          <div class="meta-box"><span class="mk">tamaño</span><span class="mv" id="dl-size">15,88 MB</span></div>
+          <div class="meta-box"><span class="mk">tamaño</span><span class="mv" id="dl-size">16,07 MB</span></div>
           <div class="meta-box"><span class="mk">android</span><span class="mv">8.0+ · 64-bit</span></div>
         </div>
 
@@ -1078,23 +1080,28 @@
         </div>
       </div>
 
-      <div class="hash-box">
-        <div class="hash-head">
-          <span style="color:var(--muted);">SHA-256 oficial (v1.0.0)</span>
-          <button class="copy-btn" id="copy-sha" type="button">copiar</button>
+      <details style="margin-top:4px;">
+        <summary style="cursor:pointer; font-family:var(--mono); font-size:11.5px; color:var(--violet); user-select:none; padding:4px 0;">
+          ▸ Verificación de integridad (SHA-256) y actualizaciones con Obtainium
+        </summary>
+        <div class="hash-box" style="margin-top:8px;">
+          <div class="hash-head">
+            <span style="color:var(--muted);">SHA-256 oficial (v1.0.0)</span>
+            <button class="copy-btn" id="copy-sha" type="button">copiar</button>
+          </div>
+          <div class="hash-val" id="sha-val">9770ea40ba77047c15ebae2dc30249d7809be4ca8fe9e095e844deba69455051</div>
         </div>
-        <div class="hash-val" id="sha-val">7f26ed36238219e0be857b54204f5a8b3d1115dd200d6e1d36cbd015c3f2f1f5</div>
-      </div>
-      <p style="margin:10px 0 0; font-family:var(--mono); font-size:11px; color:var(--muted); overflow-wrap:anywhere;">
-        Actualizaciones automáticas: compatible con <strong>Obtainium</strong> añadiendo <code>https://github.com/Enrique179/hypr-music-player</code>.
-      </p>
+        <p style="margin:8px 0 0; font-family:var(--mono); font-size:11px; color:var(--muted); overflow-wrap:anywhere;">
+          Si usas <strong>Obtainium</strong> en Android, añade <code>https://github.com/Enrique179/hypr-music-player</code> para recibir futuras versiones automáticamente.
+        </p>
+      </details>
     </section>
 
     <footer>
       <span>HYpr Music Player · Rust + Kotlin/Compose</span>
       <div class="footer-links">
-        <a href="https://github.com/Enrique179/hypr-music-player/releases" target="_blank" rel="noopener">releases</a>
-        <a href="https://enrique179.github.io/hypr-music-player-privacy/" target="_blank" rel="noopener">privacidad</a>
+        <a href="https://github.com/Enrique179/hypr-music-player/releases" target="_blank" rel="noopener noreferrer">releases</a>
+        <a href="https://enrique179.github.io/hypr-music-player-privacy/" target="_blank" rel="noopener noreferrer">privacidad</a>
         <a href="mailto:hyprmusicplayer@gmail.com">hyprmusicplayer@gmail.com</a>
       </div>
     </footer>
@@ -1109,6 +1116,8 @@
           if (!rel || !rel.assets) return;
           const apk = rel.assets.find(a => a.name && a.name.endsWith(".apk"));
           if (!apk) return;
+          const allowedPrefix = "https://github.com/Enrique179/hypr-music-player/releases/download/";
+          if (typeof apk.browser_download_url !== "string" || !apk.browser_download_url.startsWith(allowedPrefix)) return;
           const ver = rel.tag_name || "v1.0.0";
           const mb = (apk.size / (1024 * 1024)).toFixed(2).replace(".", ",");
           const dlBtn = document.getElementById("dl-btn");
