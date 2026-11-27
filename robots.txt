@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://enrique179.github.io/hypr-music-player/sitemap.xml

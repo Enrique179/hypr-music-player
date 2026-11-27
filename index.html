@@ -8,10 +8,33 @@
   <title>HYpr Music Full — Reproductor local para Android</title>
   <meta name="description" content="Reproductor de música local para Android estilo Hyprland con motor de audio en Rust, 11 visualizadores al ritmo, modo ambiente, audio 3D binaural, descargas de YouTube y mascota interactiva.">
   <meta name="theme-color" content="#07060C">
+  <link rel="canonical" href="https://enrique179.github.io/hypr-music-player/">
+  <meta property="og:url" content="https://enrique179.github.io/hypr-music-player/">
   <meta property="og:title" content="HYpr Music Full — Android Music Player">
-  <meta property="og:description" content="Motor de audio en Rust, 11 visualizadores, audio 3D binaural, descargas de YouTube y mascota chibi interactiva. Descarga el APK gratis.">
-  <meta property="og:image" content="https://enrique179.github.io/hypr-music-player/img/play.jpg">
+  <meta property="og:description" content="Motor de audio en Rust, 11 visualizadores al ritmo, audio 3D binaural, descargas de YouTube y mascota chibi interactiva que flota sobre otras apps. Descarga el APK gratis.">
+  <meta property="og:image" content="https://enrique179.github.io/hypr-music-player/og-cover.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HYpr Music Full — Android Music Player">
+  <meta name="twitter:description" content="Rust 32-bit audio engine, 11 beat visualizers, 3D binaural audio, YouTube downloads & interactive floating chibi pet. Free Android APK.">
+  <meta name="twitter:image" content="https://enrique179.github.io/hypr-music-player/og-cover.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "HYpr Music Full",
+    "operatingSystem": "Android 8.0+",
+    "applicationCategory": "MultimediaApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "softwareVersion": "1.0.0",
+    "url": "https://enrique179.github.io/hypr-music-player/",
+    "downloadUrl": "https://github.com/Enrique179/hypr-music-player/releases/latest",
+    "image": "https://enrique179.github.io/hypr-music-player/og-cover.jpg",
+    "description": "Local Android music player with Hyprland aesthetic, native Rust DSP engine, 11 beat visualizers, 3D binaural audio, offline mood mode, YouTube downloads, and interactive floating chibi mascot."
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232E1065'/%3E%3Cstop offset='.6' stop-color='%230D0B16'/%3E%3Cstop offset='1' stop-color='%2307060C'/%3E%3C/linearGradient%3E%3ClinearGradient id='fg' x1='.28' y1='.24' x2='.72' y2='.76'%3E%3Cstop offset='0' stop-color='%23E9E4FF'/%3E%3Cstop offset='.55' stop-color='%23B794F6'/%3E%3Cstop offset='1' stop-color='%23E879F9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='108' height='108' rx='24' fill='url(%23bg)'/%3E%3Cpath fill='%235B21B6' d='M57.2,28.4h18.4v4.6H57.2zM57.2,33h23v4.6h-23zM57.2,37.6h4.6v4.6h-4.6zM71,37.6h13.8v4.6H71zM57.2,42.2h4.6v4.6h-4.6zM75.6,42.2h9.2v4.6h-9.2zM57.2,46.8h4.6v4.6h-4.6zM80.2,46.8h4.6v4.6h-4.6zM57.2,51.4h4.6v4.6h-4.6zM57.2,56h4.6v4.6h-4.6zM38.8,60.6h13.8v4.6H38.8zM57.2,60.6h4.6v4.6h-4.6zM34.2,65.2h27.6v4.6H34.2zM34.2,69.8h27.6v4.6H34.2zM34.2,74.4h23v4.6h-23zM38.8,79h13.8v4.6H38.8z'/%3E%3Cpath fill='url(%23fg)' d='M55.2,26.4h18.4V31H55.2zM55.2,31h23v4.6h-23zM55.2,35.6h4.6v4.6h-4.6zM69,35.6h13.8v4.6H69zM55.2,40.2h4.6v4.6h-4.6zM73.6,40.2h9.2v4.6h-9.2zM55.2,44.8h4.6v4.6h-4.6zM78.2,44.8h4.6v4.6h-4.6zM55.2,49.4h4.6V54h-4.6zM55.2,54h4.6v4.6h-4.6zM36.8,58.6h13.8v4.6H36.8zM55.2,58.6h4.6v4.6h-4.6zM32.2,63.2h27.6v4.6H32.2zM32.2,67.8h27.6v4.6H32.2zM32.2,72.4h23V77h-23zM36.8,77h13.8v4.6H36.8z'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -303,6 +326,7 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
+      min-height: 46px;
       font-family: var(--mono);
       font-size: 13px;
       font-weight: 700;
@@ -323,9 +347,96 @@
       background: linear-gradient(135deg, var(--violet-strong), #A855F7 55%, var(--pink));
       color: #090612;
       border: none;
+      min-height: 50px;
       padding: 14px 18px;
       font-size: 14px;
       box-shadow: 0 0 24px rgba(139, 92, 246, 0.42), 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Tarjeta QR (solo escritorio: puente instantáneo PC → Android) */
+    .qr-card {
+      display: none;
+      align-items: center;
+      gap: 14px;
+      margin-top: 14px;
+      padding: 11px 13px;
+      background: linear-gradient(135deg, rgba(27, 22, 48, 0.82), rgba(20, 16, 36, 0.92));
+      border: 1px solid rgba(194, 163, 255, 0.32);
+      border-radius: 11px;
+    }
+    .qr-svg {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      border-radius: 7px;
+      box-shadow: 0 0 16px rgba(139, 92, 246, 0.25);
+    }
+    .qr-copy { min-width: 0; }
+    .qr-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mint);
+      margin-bottom: 3px;
+    }
+    .qr-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    /* Dock móvil pegajoso al hacer scroll (oculto en PC) */
+    .mobile-dock {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px 8px 13px;
+      background: rgba(13, 11, 22, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(194, 163, 255, 0.45);
+      border-radius: 13px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 22px rgba(139, 92, 246, 0.22);
+      transform: translateY(130%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.26s ease, opacity 0.26s ease;
+    }
+    .mobile-dock.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .dock-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      font-family: var(--mono);
+    }
+    .dock-info strong {
+      font-size: 12px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dock-info span {
+      font-size: 10px;
+      color: var(--mint);
+    }
+    .dock-btn {
+      width: auto;
+      min-height: 38px;
+      padding: 8px 14px;
+      font-size: 12px;
+      flex-shrink: 0;
     }
 
     .dl-meta {
@@ -843,10 +954,13 @@
     }
 
     @media (min-width: 900px) {
-      .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 28px; }
+      .shell { max-width: 1080px; }
+      .hero { grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); gap: 32px; }
       .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .split { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-      .phone-frame { max-width: 286px; }
+      .phone-frame { max-width: 296px; }
+      .qr-card { display: flex; }
+      .mobile-dock { display: none !important; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -928,6 +1042,15 @@
           <span class="pill" data-i18n="tag4">audio 3D binaural</span>
           <span class="pill" data-i18n="tag5">EQ 10 bandas</span>
           <span class="pill" data-i18n="tag6">español + english</span>
+        </div>
+
+        <!-- Puente rápido PC → Android (visible solo en escritorio) -->
+        <div class="qr-card" aria-label="Código QR para abrir en Android">
+          <svg class="qr-svg" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR para abrir en Android"><rect width="37" height="37" rx="2" fill="#FFFFFF"/><path fill="#0D0B16" d="M2,2h7v1h-7zM11,2h1v1h-1zM13,2h1v1h-1zM16,2h2v1h-2zM21,2h1v1h-1zM25,2h1v1h-1zM28,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h3v1h-3zM15,3h1v1h-1zM17,3h3v1h-3zM21,3h6v1h-6zM28,3h1v1h-1zM34,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM11,4h1v1h-1zM17,4h1v1h-1zM22,4h1v1h-1zM26,4h1v1h-1zM28,4h1v1h-1zM30,4h3v1h-3zM34,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM11,5h2v1h-2zM14,5h2v1h-2zM19,5h1v1h-1zM24,5h2v1h-2zM28,5h1v1h-1zM30,5h3v1h-3zM34,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM10,6h2v1h-2zM15,6h1v1h-1zM25,6h1v1h-1zM28,6h1v1h-1zM30,6h3v1h-3zM34,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM11,7h1v1h-1zM14,7h2v1h-2zM19,7h2v1h-2zM23,7h4v1h-4zM28,7h1v1h-1zM34,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h7v1h-7zM13,9h3v1h-3zM18,9h2v1h-2zM22,9h4v1h-4zM2,10h1v1h-1zM4,10h1v1h-1zM6,10h1v1h-1zM8,10h1v1h-1zM11,10h2v1h-2zM14,10h2v1h-2zM17,10h3v1h-3zM21,10h3v1h-3zM25,10h1v1h-1zM30,10h1v1h-1zM33,10h1v1h-1zM3,11h1v1h-1zM7,11h1v1h-1zM10,11h1v1h-1zM12,11h1v1h-1zM14,11h1v1h-1zM16,11h1v1h-1zM22,11h2v1h-2zM26,11h4v1h-4zM33,11h2v1h-2zM2,12h1v1h-1zM5,12h6v1h-6zM12,12h1v1h-1zM15,12h1v1h-1zM19,12h1v1h-1zM23,12h2v1h-2zM28,12h2v1h-2zM32,12h1v1h-1zM34,12h1v1h-1zM2,13h1v1h-1zM5,13h1v1h-1zM7,13h1v1h-1zM9,13h6v1h-6zM18,13h1v1h-1zM22,13h2v1h-2zM25,13h1v1h-1zM28,13h1v1h-1zM30,13h1v1h-1zM33,13h2v1h-2zM5,14h1v1h-1zM8,14h1v1h-1zM10,14h2v1h-2zM13,14h1v1h-1zM17,14h1v1h-1zM23,14h3v1h-3zM28,14h1v1h-1zM31,14h1v1h-1zM34,14h1v1h-1zM3,15h1v1h-1zM6,15h1v1h-1zM11,15h1v1h-1zM14,15h2v1h-2zM17,15h1v1h-1zM21,15h1v1h-1zM23,15h1v1h-1zM26,15h3v1h-3zM32,15h1v1h-1zM34,15h1v1h-1zM2,16h2v1h-2zM6,16h3v1h-3zM10,16h1v1h-1zM12,16h1v1h-1zM14,16h3v1h-3zM20,16h1v1h-1zM27,16h1v1h-1zM29,16h6v1h-6zM2,17h1v1h-1zM4,17h1v1h-1zM6,17h1v1h-1zM9,17h1v1h-1zM12,17h1v1h-1zM14,17h4v1h-4zM19,17h1v1h-1zM21,17h1v1h-1zM23,17h3v1h-3zM28,17h3v1h-3zM33,17h1v1h-1zM3,18h2v1h-2zM6,18h6v1h-6zM16,18h1v1h-1zM18,18h2v1h-2zM22,18h3v1h-3zM26,18h3v1h-3zM2,19h3v1h-3zM7,19h1v1h-1zM9,19h3v1h-3zM15,19h2v1h-2zM18,19h3v1h-3zM22,19h1v1h-1zM24,19h1v1h-1zM26,19h4v1h-4zM34,19h1v1h-1zM2,20h2v1h-2zM5,20h2v1h-2zM8,20h5v1h-5zM14,20h3v1h-3zM20,20h1v1h-1zM22,20h2v1h-2zM26,20h2v1h-2zM32,20h3v1h-3zM2,21h1v1h-1zM4,21h1v1h-1zM6,21h2v1h-2zM9,21h5v1h-5zM15,21h3v1h-3zM19,21h2v1h-2zM22,21h3v1h-3zM29,21h2v1h-2zM33,21h1v1h-1zM6,22h3v1h-3zM12,22h2v1h-2zM16,22h3v1h-3zM20,22h3v1h-3zM24,22h1v1h-1zM26,22h3v1h-3zM31,22h1v1h-1zM34,22h1v1h-1zM3,23h4v1h-4zM9,23h2v1h-2zM12,23h1v1h-1zM14,23h1v1h-1zM16,23h8v1h-8zM26,23h1v1h-1zM28,23h1v1h-1zM32,23h3v1h-3zM2,24h1v1h-1zM6,24h1v1h-1zM8,24h2v1h-2zM11,24h2v1h-2zM14,24h1v1h-1zM16,24h3v1h-3zM21,24h2v1h-2zM24,24h1v1h-1zM26,24h4v1h-4zM31,24h4v1h-4zM3,25h2v1h-2zM7,25h1v1h-1zM9,25h2v1h-2zM13,25h2v1h-2zM16,25h1v1h-1zM18,25h3v1h-3zM22,25h5v1h-5zM29,25h1v1h-1zM34,25h1v1h-1zM2,26h1v1h-1zM8,26h2v1h-2zM12,26h1v1h-1zM15,26h5v1h-5zM21,26h11v1h-11zM33,26h1v1h-1zM13,27h1v1h-1zM15,27h2v1h-2zM18,27h1v1h-1zM24,27h1v1h-1zM26,27h1v1h-1zM30,27h2v1h-2zM34,27h1v1h-1zM2,28h7v1h-7zM18,28h2v1h-2zM23,28h1v1h-1zM25,28h2v1h-2zM28,28h1v1h-1zM30,28h1v1h-1zM32,28h3v1h-3zM2,29h1v1h-1zM8,29h1v1h-1zM12,29h1v1h-1zM14,29h3v1h-3zM18,29h1v1h-1zM21,29h1v1h-1zM26,29h1v1h-1zM30,29h1v1h-1zM2,30h1v1h-1zM4,30h3v1h-3zM8,30h1v1h-1zM10,30h1v1h-1zM12,30h1v1h-1zM14,30h1v1h-1zM17,30h1v1h-1zM21,30h1v1h-1zM26,30h6v1h-6zM2,31h1v1h-1zM4,31h3v1h-3zM8,31h1v1h-1zM11,31h1v1h-1zM13,31h1v1h-1zM15,31h1v1h-1zM17,31h1v1h-1zM19,31h1v1h-1zM21,31h1v1h-1zM23,31h1v1h-1zM25,31h2v1h-2zM30,31h1v1h-1zM33,31h2v1h-2zM2,32h1v1h-1zM4,32h3v1h-3zM8,32h1v1h-1zM10,32h2v1h-2zM13,32h1v1h-1zM15,32h1v1h-1zM19,32h2v1h-2zM23,32h1v1h-1zM25,32h1v1h-1zM30,32h3v1h-3zM34,32h1v1h-1zM2,33h1v1h-1zM8,33h1v1h-1zM12,33h2v1h-2zM15,33h1v1h-1zM17,33h1v1h-1zM19,33h1v1h-1zM21,33h1v1h-1zM23,33h5v1h-5zM30,33h1v1h-1zM33,33h1v1h-1zM2,34h7v1h-7zM10,34h1v1h-1zM13,34h1v1h-1zM16,34h1v1h-1zM18,34h3v1h-3zM23,34h4v1h-4zM28,34h1v1h-1zM30,34h2v1h-2zM33,34h2v1h-2z"/></svg>
+          <div class="qr-copy">
+            <div class="qr-title" data-i18n="qrTitle">▸ ¿Estás en PC? Ábrela en tu Android</div>
+            <p class="qr-desc" data-i18n="qrDesc">Escanea el QR con la cámara de tu celular para abrir esta página y descargar el APK en un toque.</p>
+          </div>
         </div>
       </div>
 
@@ -1123,6 +1246,17 @@
     </footer>
   </div>
 
+  <!-- Barra rápida móvil al bajar (solo móvil) -->
+  <div class="mobile-dock" id="mobile-dock" aria-label="Descarga rápida">
+    <div class="dock-info">
+      <strong>HYpr Music Full</strong>
+      <span id="dock-meta" data-i18n="dockMeta">Android 8.0+ · Gratis</span>
+    </div>
+    <a class="btn btn-primary dock-btn" id="dock-dl" href="https://github.com/Enrique179/hypr-music-player/releases/latest/download/HYprMusicFull-v1.0.0.apk">
+      ⬇ APK · v1.0.0
+    </a>
+  </div>
+
   <script>
     (() => {
       // 0. Idioma automático (ES/EN) + conmutador manual
@@ -1133,6 +1267,9 @@
         metaVer: "version", metaSize: "size",
         tag1: "32-bit Rust engine", tag2: "YouTube in 5:dl", tag3: "pet + code editor",
         tag4: "3D binaural audio", tag5: "10-band EQ", tag6: "english + español",
+        qrTitle: "▸ On desktop? Open on your Android",
+        qrDesc: "Scan this QR with your phone camera to open this page and download the APK in one tap.",
+        dockMeta: "Android 8.0+ · Free",
         secFeatures: "[features]",
         f1k: "01 · native Rust engine", f1t: "Clean 32-bit audio",
         f2k: "02 · built-in 5:dl", f2t: "YouTube downloads",
@@ -1212,12 +1349,15 @@
       }
 
       const dlBtn = document.getElementById("dl-btn");
+      const dockDl = document.getElementById("dock-dl");
+      const mobileDock = document.getElementById("mobile-dock");
       const langBtn = document.getElementById("lang-btn");
       const copyBtn = document.getElementById("copy-sha");
       let idx = 0;
 
       const updateDynamicLabels = () => {
         dlBtn.textContent = lang === "en" ? `⬇ Download APK · ${currentVer}` : `⬇ Descargar APK · ${currentVer}`;
+        dockDl.textContent = `⬇ APK · ${currentVer}`;
         if (currentSizeMb !== null) {
           document.getElementById("dl-size").textContent = lang === "en" ? `${currentSizeMb} MB` : `${currentSizeMb.replace(".", ",")} MB`;
         }
@@ -1258,6 +1398,7 @@
           currentVer = rel.tag_name || "v1.0.0";
           currentSizeMb = (apk.size / (1024 * 1024)).toFixed(2);
           dlBtn.href = apk.browser_download_url;
+          dockDl.href = apk.browser_download_url;
           document.getElementById("dl-ver").textContent = currentVer;
           document.getElementById("bar-ver").textContent = currentVer;
           updateDynamicLabels();
@@ -1317,11 +1458,22 @@
         wsLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${cur.id}`));
       }, { passive: true });
 
-      // 5. Revelado suave de paneles
+      // 5. Revelado suave de paneles + dock móvil cuando el CTA principal sale de vista
       const io = new IntersectionObserver(entries => {
         entries.forEach(en => { if (en.isIntersecting) en.target.classList.add("visible"); });
       }, { threshold: 0.08 });
       document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+      const dockIo = new IntersectionObserver(entries => {
+        entries.forEach(en => mobileDock.classList.toggle("show", !en.isIntersecting));
+      }, { threshold: 0 });
+      dockIo.observe(dlBtn);
+
+      // Navegación del carrusel con flechas en escritorio
+      document.addEventListener("keydown", e => {
+        if (e.key === "ArrowLeft") showShot(idx - 1, true);
+        else if (e.key === "ArrowRight") showShot(idx + 1, true);
+      });
     })();
   </script>
 </body>
