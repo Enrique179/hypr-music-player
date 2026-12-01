@@ -1,4 +1,4 @@
-# HYpr Music Full — Offline Android Music Player (Rust DSP + Hyprland UI)
+# HYpr Music Player (HYpr Music Full) — Offline Android Music Player (Rust DSP + Hyprland UI)
 
 <p align="center">
   <img src="og-cover.jpg" alt="HYpr Music Full — Offline Android Music Player with Rust Engine, 3D Audio &amp; Floating Pet" width="800">
