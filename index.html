@@ -5,37 +5,141 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>HYpr Music Full — Reproductor local para Android</title>
-  <meta name="description" content="Reproductor de música local para Android estilo Hyprland con motor de audio en Rust, 11 visualizadores al ritmo, modo ambiente, audio 3D binaural, descargas de YouTube y mascota interactiva.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <!-- Verificación opcional: pega aquí google-site-verification / msvalidate.01 al registrar en Search Console y Bing -->
+  <title>HYpr Music Full — Reproductor de Música Offline para Android (Audio 3D, FLAC y Mascota)</title>
+  <meta name="description" content="Reproductor de música local gratis para Android estilo Hyprland con motor de audio en Rust: FLAC/Opus/MP3, audio 3D binaural, 11 visualizadores al ritmo, modo ambiente offline, descargas de YouTube y mascota flotante. Descarga el APK.">
   <meta name="theme-color" content="#07060C">
   <link rel="canonical" href="https://enrique179.github.io/hypr-music-player/">
+  <link rel="alternate" hreflang="es" href="https://enrique179.github.io/hypr-music-player/">
+  <link rel="alternate" hreflang="en" href="https://enrique179.github.io/hypr-music-player/en/">
+  <link rel="alternate" hreflang="x-default" href="https://enrique179.github.io/hypr-music-player/en/">
+  <meta property="og:site_name" content="HYpr Music Player">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://enrique179.github.io/hypr-music-player/">
-  <meta property="og:title" content="HYpr Music Full — Android Music Player">
-  <meta property="og:description" content="Motor de audio en Rust, 11 visualizadores al ritmo, audio 3D binaural, descargas de YouTube y mascota chibi interactiva que flota sobre otras apps. Descarga el APK gratis.">
+  <meta property="og:title" content="HYpr Music Full — Reproductor de Música Offline para Android">
+  <meta property="og:description" content="Motor de audio en Rust de 32 bits, 11 visualizadores al ritmo, audio 3D binaural, descargas directas de YouTube y mascota chibi que flota sobre otras apps. Descarga el APK gratis.">
   <meta property="og:image" content="https://enrique179.github.io/hypr-music-player/og-cover.jpg">
   <meta property="og:image:width" content="1024">
   <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="HYpr Music Full: reproductor de música Android estilo Hyprland con visualizadores, audio 3D y mascota chibi">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="HYpr Music Full — Android Music Player">
-  <meta name="twitter:description" content="Rust 32-bit audio engine, 11 beat visualizers, 3D binaural audio, YouTube downloads & interactive floating chibi pet. Free Android APK.">
+  <meta name="twitter:title" content="HYpr Music Full — Reproductor de Música Offline para Android">
+  <meta name="twitter:description" content="Motor de audio en Rust, FLAC/Opus/MP3, 11 visualizadores al ritmo, audio 3D binaural, descargas de YouTube y mascota chibi flotante. APK gratis para Android.">
   <meta name="twitter:image" content="https://enrique179.github.io/hypr-music-player/og-cover.jpg">
+  <meta name="twitter:image:alt" content="HYpr Music Full para Android">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232E1065'/%3E%3Cstop offset='.6' stop-color='%230D0B16'/%3E%3Cstop offset='1' stop-color='%2307060C'/%3E%3C/linearGradient%3E%3ClinearGradient id='fg' x1='.28' y1='.24' x2='.72' y2='.76'%3E%3Cstop offset='0' stop-color='%23E9E4FF'/%3E%3Cstop offset='.55' stop-color='%23B794F6'/%3E%3Cstop offset='1' stop-color='%23E879F9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='108' height='108' rx='24' fill='url(%23bg)'/%3E%3Cpath fill='%235B21B6' d='M57.2,28.4h18.4v4.6H57.2zM57.2,33h23v4.6h-23zM57.2,37.6h4.6v4.6h-4.6zM71,37.6h13.8v4.6H71zM57.2,42.2h4.6v4.6h-4.6zM75.6,42.2h9.2v4.6h-9.2zM57.2,46.8h4.6v4.6h-4.6zM80.2,46.8h4.6v4.6h-4.6zM57.2,51.4h4.6v4.6h-4.6zM57.2,56h4.6v4.6h-4.6zM38.8,60.6h13.8v4.6H38.8zM57.2,60.6h4.6v4.6h-4.6zM34.2,65.2h27.6v4.6H34.2zM34.2,69.8h27.6v4.6H34.2zM34.2,74.4h23v4.6h-23zM38.8,79h13.8v4.6H38.8z'/%3E%3Cpath fill='url(%23fg)' d='M55.2,26.4h18.4V31H55.2zM55.2,31h23v4.6h-23zM55.2,35.6h4.6v4.6h-4.6zM69,35.6h13.8v4.6H69zM55.2,40.2h4.6v4.6h-4.6zM73.6,40.2h9.2v4.6h-9.2zM55.2,44.8h4.6v4.6h-4.6zM78.2,44.8h4.6v4.6h-4.6zM55.2,49.4h4.6V54h-4.6zM55.2,54h4.6v4.6h-4.6zM36.8,58.6h13.8v4.6H36.8zM55.2,58.6h4.6v4.6h-4.6zM32.2,63.2h27.6v4.6H32.2zM32.2,67.8h27.6v4.6H32.2zM32.2,72.4h23V77h-23zM36.8,77h13.8v4.6H36.8z'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="512x512" href="img/icon_512x512.png">
+  <link rel="apple-touch-icon" href="img/icon_512x512.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "HYpr Music Full",
-    "operatingSystem": "Android 8.0+",
-    "applicationCategory": "MultimediaApplication",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "softwareVersion": "1.0.0",
-    "url": "https://enrique179.github.io/hypr-music-player/",
-    "downloadUrl": "https://github.com/Enrique179/hypr-music-player/releases/latest",
-    "image": "https://enrique179.github.io/hypr-music-player/og-cover.jpg",
-    "description": "Local Android music player with Hyprland aesthetic, native Rust DSP engine, 11 beat visualizers, 3D binaural audio, offline mood mode, YouTube downloads, and interactive floating chibi mascot."
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "HYpr Music Player",
+        "url": "https://enrique179.github.io/hypr-music-player/",
+        "inLanguage": "es"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "HYpr Music Full",
+        "alternateName": ["HYpr Music Player", "HYpr Music"],
+        "operatingSystem": "Android 8.0+",
+        "applicationCategory": "MultimediaApplication",
+        "softwareVersion": "1.0.0",
+        "fileSize": "16.1MB",
+        "inLanguage": ["es", "en"],
+        "url": "https://enrique179.github.io/hypr-music-player/",
+        "downloadUrl": "https://github.com/Enrique179/hypr-music-player/releases/latest/download/HYprMusicFull-v1.0.0.apk",
+        "image": "https://enrique179.github.io/hypr-music-player/og-cover.jpg",
+        "screenshot": [
+          "https://enrique179.github.io/hypr-music-player/img/play.jpg",
+          "https://enrique179.github.io/hypr-music-player/img/lib.jpg",
+          "https://enrique179.github.io/hypr-music-player/img/mood.jpg",
+          "https://enrique179.github.io/hypr-music-player/img/pet.jpg",
+          "https://enrique179.github.io/hypr-music-player/img/spatial.jpg"
+        ],
+        "featureList": [
+          "Motor de audio nativo en Rust de 32 bits (FLAC, MP3, Opus, WAV, M4A/AAC, ALAC, OGG, AIFF, MKV)",
+          "Remuestreo sinc, reproducción gapless, ecualizador de 10 bandas, claridad DSP, limitador lookahead y EBU R128",
+          "Audio 3D binaural en tiempo real con separación DSP en 4 stems (voz, batería, bajo y resto)",
+          "11 visualizadores al ritmo en la app y en la notificación de bloqueo",
+          "Modo ambiente offline con 6 ánimos combinables",
+          "Descargas directas de audio de YouTube en calidad original sin recodificar",
+          "Mascota chibi interactiva que baila y flota sobre otras apps, con creador por partes, Foto→Chibi, recorte de imagen y PetScript"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "Enrique179",
+          "url": "https://github.com/Enrique179"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "description": "Reproductor de música local offline para Android estilo Hyprland con motor DSP nativo en Rust, 11 visualizadores al ritmo, audio 3D binaural, modo ambiente offline, descargas de YouTube y mascota chibi flotante."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿HYpr Music Full funciona sin internet y sin crear cuentas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Tu biblioteca local, el motor de audio en Rust, el ecualizador, el Audio 3D binaural, los 11 visualizadores, el modo ambiente de 6 ánimos y la mascota funcionan 100 % sin internet y sin cuentas ni servidores propios. Solo se usa red si decides descargar audio de YouTube, buscar carátulas/metadatos o ver anuncios opcionales."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Por qué Android muestra el aviso «Instalar aplicaciones desconocidas»? ¿Es seguro el APK?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Android muestra ese aviso de serie con cualquier aplicación instalada fuera de Google Play Store. El APK oficial se descarga directo desde GitHub Releases, está firmado criptográficamente y puedes comprobar su huella SHA-256 en esta página antes de instalarlo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué formatos de audio soporta y qué aporta el motor en Rust?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Reproduce MP3, FLAC, WAV, M4A/AAC, ALAC, OGG, Opus, AIFF y MKV/WebM mediante un motor nativo en Rust (Symphonia + libopus + Oboe) a 32 bits en coma flotante, con remuestreo sinc, reproducción gapless, ecualizador de 10 bandas, claridad DSP Mid/Side, nivelación opcional EBU R128 y limitador con lookahead."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Necesito auriculares para usar el Audio 3D binaural?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, el modo 6:3d está diseñado para auriculares (con cable o Bluetooth). Separa la canción en tiempo real en 4 stems por DSP —voz, batería, bajo y resto— sin IA pesada y aplica retardo interaural, sombra craneal y sala 360° al mover cada orbe."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Es gratis de verdad? ¿Cómo funcionan las monedas y el pase sin banner?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Es 100 % gratis y no incluye compras con dinero real. Incluye un banner discreto abajo y monedas virtuales que ganas entrando a diario, escuchando canciones o viendo vídeos bonificados opcionales. Con esas monedas puedes crear mascotas personalizadas, ampliar ranuras o canjear un pase de 12 h sin banner por 150 monedas (acumulable hasta 48 h)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo actualizo HYpr Music Full sin perder mis mascotas ni monedas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Puedes instalar el nuevo APK encima de la versión anterior desde esta web o configurar Obtainium con https://github.com/Enrique179/hypr-music-player para recibir avisos automáticos. Tu biblioteca, estadísticas, mascotas y monedas se conservan intactas."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232E1065'/%3E%3Cstop offset='.6' stop-color='%230D0B16'/%3E%3Cstop offset='1' stop-color='%2307060C'/%3E%3C/linearGradient%3E%3ClinearGradient id='fg' x1='.28' y1='.24' x2='.72' y2='.76'%3E%3Cstop offset='0' stop-color='%23E9E4FF'/%3E%3Cstop offset='.55' stop-color='%23B794F6'/%3E%3Cstop offset='1' stop-color='%23E879F9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='108' height='108' rx='24' fill='url(%23bg)'/%3E%3Cpath fill='%235B21B6' d='M57.2,28.4h18.4v4.6H57.2zM57.2,33h23v4.6h-23zM57.2,37.6h4.6v4.6h-4.6zM71,37.6h13.8v4.6H71zM57.2,42.2h4.6v4.6h-4.6zM75.6,42.2h9.2v4.6h-9.2zM57.2,46.8h4.6v4.6h-4.6zM80.2,46.8h4.6v4.6h-4.6zM57.2,51.4h4.6v4.6h-4.6zM57.2,56h4.6v4.6h-4.6zM38.8,60.6h13.8v4.6H38.8zM57.2,60.6h4.6v4.6h-4.6zM34.2,65.2h27.6v4.6H34.2zM34.2,69.8h27.6v4.6H34.2zM34.2,74.4h23v4.6h-23zM38.8,79h13.8v4.6H38.8z'/%3E%3Cpath fill='url(%23fg)' d='M55.2,26.4h18.4V31H55.2zM55.2,31h23v4.6h-23zM55.2,35.6h4.6v4.6h-4.6zM69,35.6h13.8v4.6H69zM55.2,40.2h4.6v4.6h-4.6zM73.6,40.2h9.2v4.6h-9.2zM55.2,44.8h4.6v4.6h-4.6zM78.2,44.8h4.6v4.6h-4.6zM55.2,49.4h4.6V54h-4.6zM55.2,54h4.6v4.6h-4.6zM36.8,58.6h13.8v4.6H36.8zM55.2,58.6h4.6v4.6h-4.6zM32.2,63.2h27.6v4.6H32.2zM32.2,67.8h27.6v4.6H32.2zM32.2,72.4h23V77h-23zM36.8,77h13.8v4.6H36.8z'/%3E%3C/svg%3E">
   <style>
     :root {
       --bg: #07060C;
@@ -109,10 +213,18 @@
       width: 100%;
       max-width: 1040px;
       margin: 0 auto;
-      padding: 12px 12px 48px;
+      padding: 12px 12px 54px;
       display: flex;
       flex-direction: column;
       gap: 14px;
+    }
+
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+      min-width: 0;
     }
 
     /* Barra superior sticky estilo WorkspaceBar */
@@ -181,6 +293,7 @@
       font-family: var(--mono);
       font-size: 10.5px;
       font-weight: 700;
+      text-decoration: none;
       color: var(--text);
       background: var(--surface);
       border: 1px solid var(--border-idle);
@@ -205,7 +318,40 @@
       50% { opacity: 0.4; transform: scale(0.82); }
     }
 
-    /* Paneles simétricos (mismo ancho, radio y padding siempre) */
+    /* Sugerencia discreta de idioma (sin redirección forzada para no romper SEO) */
+    .lang-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(27, 22, 48, 0.85);
+      border: 1px solid rgba(194, 163, 255, 0.35);
+      border-radius: 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .lang-banner.show { display: flex; }
+    .lang-banner a {
+      color: var(--mint);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .lang-banner a:hover { text-decoration: underline; }
+    .lang-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 0 4px;
+      line-height: 1;
+    }
+    .lang-close:hover { color: var(--text); }
+
+    /* Paneles simétricos (visibles por defecto sin depender de JS) */
     .panel {
       width: 100%;
       min-width: 0;
@@ -215,6 +361,7 @@
       border-radius: var(--radius);
       padding: 18px 16px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.40);
+      scroll-margin-top: 66px;
     }
     .panel.focused {
       border-color: transparent;
@@ -245,13 +392,13 @@
       flex-shrink: 0;
     }
 
-    /* Animación suave de entrada */
-    .reveal {
+    /* Animación progresiva (solo se oculta vía JS para elementos fuera de vista) */
+    .reveal-pending {
       opacity: 0;
       transform: translateY(12px);
       transition: opacity 0.45s ease, transform 0.45s ease;
     }
-    .reveal.visible {
+    .reveal-pending.visible {
       opacity: 1;
       transform: translateY(0);
     }
@@ -305,6 +452,12 @@
       background-clip: text;
       color: transparent;
     }
+    .hero-sub {
+      margin: 4px 0 0;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--violet);
+    }
 
     .lead {
       color: var(--muted);
@@ -356,6 +509,14 @@
     /* Enlace a itch.io (descarga alternativa + donaciones opcionales) */
     .btn-itch { border-color: rgba(250, 92, 92, 0.55); }
     .btn-itch:hover { border-color: #FA5C5C; box-shadow: 0 0 16px rgba(250, 92, 92, 0.28); }
+
+    .btn-share {
+      min-height: 42px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--violet);
+      border-color: rgba(194, 163, 255, 0.32);
+    }
 
     /* Tarjeta QR (solo escritorio: puente instantáneo PC → Android) */
     .qr-card {
@@ -919,6 +1080,73 @@
       cursor: pointer;
       flex-shrink: 0;
     }
+    .copy-btn:hover { border-color: var(--violet); }
+    .obtainium-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .obtainium-row code { color: var(--text); overflow-wrap: anywhere; }
+
+    /* Preguntas frecuentes (FAQ) */
+    .faq-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    .faq-item {
+      background: var(--panel-alt);
+      border: 1px solid var(--border-idle);
+      border-radius: 10px;
+      padding: 0 13px;
+      transition: border-color 0.18s;
+    }
+    .faq-item[open] {
+      border-color: rgba(194, 163, 255, 0.45);
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      user-select: none;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-family: var(--mono);
+      font-size: 15px;
+      color: var(--violet);
+      flex-shrink: 0;
+      transition: transform 0.18s;
+    }
+    .faq-item[open] summary::after {
+      content: "−";
+      color: var(--pink);
+    }
+    .faq-body {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 9px;
+    }
+    .faq-body strong { color: var(--text); }
+    .faq-body code { color: var(--mint); font-family: var(--mono); font-size: 11.5px; }
 
     footer {
       width: 100%;
@@ -946,12 +1174,14 @@
     /* Breakpoints para tablet y escritorio (mantiene móvil impecable) */
     @media (min-width: 680px) {
       .shell { padding: 16px 20px 64px; gap: 16px; }
+      .main-stack { gap: 16px; }
       .panel { padding: 24px; }
       .cta-row { display: flex; flex-wrap: wrap; justify-content: flex-start; }
       .btn { width: auto; }
       .tags-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
       .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .faq-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
       .info-row { grid-template-columns: 124px minmax(0, 1fr); gap: 10px; align-items: baseline; }
       .info-row .k { font-size: 11.5px; }
       footer { flex-direction: row; justify-content: space-between; text-align: left; }
@@ -969,7 +1199,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      .reveal { opacity: 1; transform: none; }
+      .reveal-pending { opacity: 1; transform: none; }
     }
   </style>
 </head>
@@ -978,273 +1208,324 @@
   <div class="bg-grid" aria-hidden="true"></div>
 
   <div class="shell">
-    <!-- Barra superior estilo WorkspaceBar -->
+    <!-- Barra superior sticky estilo WorkspaceBar -->
     <nav class="waybar" aria-label="Navegación principal">
       <div class="ws-list">
-        <a class="ws-chip active" href="#inicio" data-i18n="ws1">1:inicio</a>
-        <a class="ws-chip" href="#funciones" data-i18n="ws2">2:funciones</a>
-        <a class="ws-chip" href="#mascota" data-i18n="ws3">3:pet</a>
-        <a class="ws-chip" href="#audio" data-i18n="ws4">4:audio</a>
-        <a class="ws-chip" href="#instalar" data-i18n="ws5">5:instalar</a>
+        <a class="ws-chip active" href="#inicio">1:inicio</a>
+        <a class="ws-chip" href="#funciones">2:funciones</a>
+        <a class="ws-chip" href="#mascota">3:pet</a>
+        <a class="ws-chip" href="#audio">4:audio</a>
+        <a class="ws-chip" href="#instalar">5:instalar</a>
+        <a class="ws-chip" href="#faq">6:faq</a>
       </div>
-      <button class="lang-btn" id="lang-btn" type="button" aria-label="Switch language">EN</button>
+      <a class="lang-btn" id="lang-btn" href="en/" hreflang="en" lang="en" aria-label="Switch to English version">EN</a>
       <div class="status-pill"><span class="dot"></span><span id="bar-ver">v1.0.0</span></div>
     </nav>
 
-    <!-- Hero con capturas REALES de la app -->
-    <section class="panel focused hero" id="inicio">
-      <div class="hero-copy">
-        <div class="brand-row">
-          <svg class="app-icon" viewBox="0 0 108 108" role="img" aria-label="Icono de HYpr Music Full">
-            <defs>
-              <linearGradient id="icon-bg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#2E1065"/>
-                <stop offset="0.6" stop-color="#0D0B16"/>
-                <stop offset="1" stop-color="#07060C"/>
-              </linearGradient>
-              <linearGradient id="icon-fg" x1="30" y1="26" x2="78" y2="82" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#E9E4FF"/>
-                <stop offset="0.55" stop-color="#B794F6"/>
-                <stop offset="1" stop-color="#E879F9"/>
-              </linearGradient>
-            </defs>
-            <rect width="108" height="108" rx="22" fill="url(#icon-bg)"/>
-            <path fill="#5B21B6" d="M57.20,28.40h18.40v4.60h-18.40zM57.20,33.00h23.00v4.60h-23.00zM57.20,37.60h4.60v4.60h-4.60zM71.00,37.60h13.80v4.60h-13.80zM57.20,42.20h4.60v4.60h-4.60zM75.60,42.20h9.20v4.60h-9.20zM57.20,46.80h4.60v4.60h-4.60zM80.20,46.80h4.60v4.60h-4.60zM57.20,51.40h4.60v4.60h-4.60zM57.20,56.00h4.60v4.60h-4.60zM38.80,60.60h13.80v4.60h-13.80zM57.20,60.60h4.60v4.60h-4.60zM34.20,65.20h27.60v4.60h-27.60zM34.20,69.80h27.60v4.60h-27.60zM34.20,74.40h23.00v4.60h-23.00zM38.80,79.00h13.80v4.60h-13.80z"/>
-            <path fill="url(#icon-fg)" d="M55.20,26.40h18.40v4.60h-18.40zM55.20,31.00h23.00v4.60h-23.00zM55.20,35.60h4.60v4.60h-4.60zM69.00,35.60h13.80v4.60h-13.80zM55.20,40.20h4.60v4.60h-4.60zM73.60,40.20h9.20v4.60h-9.20zM55.20,44.80h4.60v4.60h-4.60zM78.20,44.80h4.60v4.60h-4.60zM55.20,49.40h4.60v4.60h-4.60zM55.20,54.00h4.60v4.60h-4.60zM36.80,58.60h13.80v4.60h-13.80zM55.20,58.60h4.60v4.60h-4.60zM32.20,63.20h27.60v4.60h-27.60zM32.20,67.80h27.60v4.60h-27.60zM32.20,72.40h23.00v4.60h-23.00zM36.80,77.00h13.80v4.60h-13.80z"/>
-          </svg>
-          <div>
-            <div class="badge" data-i18n="badge">● Android 8.0+ · Gratis · Sin cuentas · ES / EN</div>
-            <h1>HYpr Music Full</h1>
-          </div>
-        </div>
-
-        <p class="lead" data-i18n-html="lead">
-          Reproductor de música local con estética <strong>Hyprland</strong> y motor nativo en <strong>Rust</strong>.
-          Incluye <strong>11 visualizadores al ritmo</strong>, modo ambiente offline, <strong>audio 3D binaural</strong>,
-          <strong>descargas directas de YouTube</strong> y una <strong>mascota chibi</strong> que baila con tus canciones y flota sobre otras apps.
-        </p>
-
-        <div class="cta-row">
-          <a class="btn btn-primary" id="dl-btn" href="https://github.com/Enrique179/hypr-music-player/releases/latest/download/HYprMusicFull-v1.0.0.apk">
-            ⬇ Descargar APK · v1.0.0
-          </a>
-          <a class="btn btn-itch" href="https://enrique179.itch.io/hypr-music-player" target="_blank" rel="noopener noreferrer" data-i18n="itchBtn">
-            ♥ itch.io · descargar o donar
-          </a>
-        </div>
-
-        <div class="dl-meta">
-          <div class="meta-box"><span class="mk" data-i18n="metaVer">versión</span><span class="mv" id="dl-ver">v1.0.0</span></div>
-          <div class="meta-box"><span class="mk" data-i18n="metaSize">tamaño</span><span class="mv" id="dl-size">16,10 MB</span></div>
-          <div class="meta-box"><span class="mk">android</span><span class="mv">8.0+ · 64-bit</span></div>
-        </div>
-
-        <div class="tags-grid">
-          <span class="pill v" data-i18n="tag1">motor Rust 32-bit</span>
-          <span class="pill p" data-i18n="tag2">YouTube en 5:dl</span>
-          <span class="pill m" data-i18n="tag3">mascota + editor</span>
-          <span class="pill" data-i18n="tag4">audio 3D binaural</span>
-          <span class="pill" data-i18n="tag5">EQ 10 bandas</span>
-          <span class="pill" data-i18n="tag6">español + english</span>
-        </div>
-
-        <!-- Puente rápido PC → Android (visible solo en escritorio) -->
-        <div class="qr-card" aria-label="Código QR para abrir en Android">
-          <svg class="qr-svg" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR para abrir en Android"><rect width="37" height="37" rx="2" fill="#FFFFFF"/><path fill="#0D0B16" d="M2,2h7v1h-7zM11,2h1v1h-1zM13,2h1v1h-1zM16,2h2v1h-2zM21,2h1v1h-1zM25,2h1v1h-1zM28,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h3v1h-3zM15,3h1v1h-1zM17,3h3v1h-3zM21,3h6v1h-6zM28,3h1v1h-1zM34,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM11,4h1v1h-1zM17,4h1v1h-1zM22,4h1v1h-1zM26,4h1v1h-1zM28,4h1v1h-1zM30,4h3v1h-3zM34,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM11,5h2v1h-2zM14,5h2v1h-2zM19,5h1v1h-1zM24,5h2v1h-2zM28,5h1v1h-1zM30,5h3v1h-3zM34,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM10,6h2v1h-2zM15,6h1v1h-1zM25,6h1v1h-1zM28,6h1v1h-1zM30,6h3v1h-3zM34,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM11,7h1v1h-1zM14,7h2v1h-2zM19,7h2v1h-2zM23,7h4v1h-4zM28,7h1v1h-1zM34,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h7v1h-7zM13,9h3v1h-3zM18,9h2v1h-2zM22,9h4v1h-4zM2,10h1v1h-1zM4,10h1v1h-1zM6,10h1v1h-1zM8,10h1v1h-1zM11,10h2v1h-2zM14,10h2v1h-2zM17,10h3v1h-3zM21,10h3v1h-3zM25,10h1v1h-1zM30,10h1v1h-1zM33,10h1v1h-1zM3,11h1v1h-1zM7,11h1v1h-1zM10,11h1v1h-1zM12,11h1v1h-1zM14,11h1v1h-1zM16,11h1v1h-1zM22,11h2v1h-2zM26,11h4v1h-4zM33,11h2v1h-2zM2,12h1v1h-1zM5,12h6v1h-6zM12,12h1v1h-1zM15,12h1v1h-1zM19,12h1v1h-1zM23,12h2v1h-2zM28,12h2v1h-2zM32,12h1v1h-1zM34,12h1v1h-1zM2,13h1v1h-1zM5,13h1v1h-1zM7,13h1v1h-1zM9,13h6v1h-6zM18,13h1v1h-1zM22,13h2v1h-2zM25,13h1v1h-1zM28,13h1v1h-1zM30,13h1v1h-1zM33,13h2v1h-2zM5,14h1v1h-1zM8,14h1v1h-1zM10,14h2v1h-2zM13,14h1v1h-1zM17,14h1v1h-1zM23,14h3v1h-3zM28,14h1v1h-1zM31,14h1v1h-1zM34,14h1v1h-1zM3,15h1v1h-1zM6,15h1v1h-1zM11,15h1v1h-1zM14,15h2v1h-2zM17,15h1v1h-1zM21,15h1v1h-1zM23,15h1v1h-1zM26,15h3v1h-3zM32,15h1v1h-1zM34,15h1v1h-1zM2,16h2v1h-2zM6,16h3v1h-3zM10,16h1v1h-1zM12,16h1v1h-1zM14,16h3v1h-3zM20,16h1v1h-1zM27,16h1v1h-1zM29,16h6v1h-6zM2,17h1v1h-1zM4,17h1v1h-1zM6,17h1v1h-1zM9,17h1v1h-1zM12,17h1v1h-1zM14,17h4v1h-4zM19,17h1v1h-1zM21,17h1v1h-1zM23,17h3v1h-3zM28,17h3v1h-3zM33,17h1v1h-1zM3,18h2v1h-2zM6,18h6v1h-6zM16,18h1v1h-1zM18,18h2v1h-2zM22,18h3v1h-3zM26,18h3v1h-3zM2,19h3v1h-3zM7,19h1v1h-1zM9,19h3v1h-3zM15,19h2v1h-2zM18,19h3v1h-3zM22,19h1v1h-1zM24,19h1v1h-1zM26,19h4v1h-4zM34,19h1v1h-1zM2,20h2v1h-2zM5,20h2v1h-2zM8,20h5v1h-5zM14,20h3v1h-3zM20,20h1v1h-1zM22,20h2v1h-2zM26,20h2v1h-2zM32,20h3v1h-3zM2,21h1v1h-1zM4,21h1v1h-1zM6,21h2v1h-2zM9,21h5v1h-5zM15,21h3v1h-3zM19,21h2v1h-2zM22,21h3v1h-3zM29,21h2v1h-2zM33,21h1v1h-1zM6,22h3v1h-3zM12,22h2v1h-2zM16,22h3v1h-3zM20,22h3v1h-3zM24,22h1v1h-1zM26,22h3v1h-3zM31,22h1v1h-1zM34,22h1v1h-1zM3,23h4v1h-4zM9,23h2v1h-2zM12,23h1v1h-1zM14,23h1v1h-1zM16,23h8v1h-8zM26,23h1v1h-1zM28,23h1v1h-1zM32,23h3v1h-3zM2,24h1v1h-1zM6,24h1v1h-1zM8,24h2v1h-2zM11,24h2v1h-2zM14,24h1v1h-1zM16,24h3v1h-3zM21,24h2v1h-2zM24,24h1v1h-1zM26,24h4v1h-4zM31,24h4v1h-4zM3,25h2v1h-2zM7,25h1v1h-1zM9,25h2v1h-2zM13,25h2v1h-2zM16,25h1v1h-1zM18,25h3v1h-3zM22,25h5v1h-5zM29,25h1v1h-1zM34,25h1v1h-1zM2,26h1v1h-1zM8,26h2v1h-2zM12,26h1v1h-1zM15,26h5v1h-5zM21,26h11v1h-11zM33,26h1v1h-1zM13,27h1v1h-1zM15,27h2v1h-2zM18,27h1v1h-1zM24,27h1v1h-1zM26,27h1v1h-1zM30,27h2v1h-2zM34,27h1v1h-1zM2,28h7v1h-7zM18,28h2v1h-2zM23,28h1v1h-1zM25,28h2v1h-2zM28,28h1v1h-1zM30,28h1v1h-1zM32,28h3v1h-3zM2,29h1v1h-1zM8,29h1v1h-1zM12,29h1v1h-1zM14,29h3v1h-3zM18,29h1v1h-1zM21,29h1v1h-1zM26,29h1v1h-1zM30,29h1v1h-1zM2,30h1v1h-1zM4,30h3v1h-3zM8,30h1v1h-1zM10,30h1v1h-1zM12,30h1v1h-1zM14,30h1v1h-1zM17,30h1v1h-1zM21,30h1v1h-1zM26,30h6v1h-6zM2,31h1v1h-1zM4,31h3v1h-3zM8,31h1v1h-1zM11,31h1v1h-1zM13,31h1v1h-1zM15,31h1v1h-1zM17,31h1v1h-1zM19,31h1v1h-1zM21,31h1v1h-1zM23,31h1v1h-1zM25,31h2v1h-2zM30,31h1v1h-1zM33,31h2v1h-2zM2,32h1v1h-1zM4,32h3v1h-3zM8,32h1v1h-1zM10,32h2v1h-2zM13,32h1v1h-1zM15,32h1v1h-1zM19,32h2v1h-2zM23,32h1v1h-1zM25,32h1v1h-1zM30,32h3v1h-3zM34,32h1v1h-1zM2,33h1v1h-1zM8,33h1v1h-1zM12,33h2v1h-2zM15,33h1v1h-1zM17,33h1v1h-1zM19,33h1v1h-1zM21,33h1v1h-1zM23,33h5v1h-5zM30,33h1v1h-1zM33,33h1v1h-1zM2,34h7v1h-7zM10,34h1v1h-1zM13,34h1v1h-1zM16,34h1v1h-1zM18,34h3v1h-3zM23,34h4v1h-4zM28,34h1v1h-1zM30,34h2v1h-2zM33,34h2v1h-2z"/></svg>
-          <div class="qr-copy">
-            <div class="qr-title" data-i18n="qrTitle">▸ ¿Estás en PC? Ábrela en tu Android</div>
-            <p class="qr-desc" data-i18n="qrDesc">Escanea el QR con la cámara de tu celular para abrir esta página y descargar el APK en un toque.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Carrusel interactivo de CAPTURAS REALES -->
-      <div class="showcase">
-        <div class="shot-tabs" role="tablist" aria-label="Capturas reales de la app">
-          <button class="shot-tab active" data-i="0" type="button">2:play</button>
-          <button class="shot-tab" data-i="1" type="button">1:lib</button>
-          <button class="shot-tab" data-i="2" type="button">3:mood</button>
-          <button class="shot-tab" data-i="3" type="button">4:pet</button>
-          <button class="shot-tab" data-i="4" type="button">6:3d</button>
-        </div>
-
-        <div class="phone-frame" id="phone-frame">
-          <button class="nav-arrow prev" id="shot-prev" type="button" aria-label="Captura anterior">‹</button>
-          <div class="phone-viewport">
-            <img class="shot-img active" src="img/play.jpg" alt="Captura real de 2:play con visualizador glitch wave y mascota" loading="eager">
-            <img class="shot-img" src="img/lib.jpg" alt="Captura real de 1:lib con biblioteca, búsqueda y filtros de ánimo" loading="lazy">
-            <img class="shot-img" src="img/mood.jpg" alt="Captura real de 3:mood con los 6 ánimos y la mascota saludando" loading="lazy">
-            <img class="shot-img" src="img/pet.jpg" alt="Captura real de 4:pet con monedas, bufanda, gorro y celeste" loading="lazy">
-            <img class="shot-img" src="img/spatial.jpg" alt="Captura real de 6:3d con radar binaural de 4 stems" loading="lazy">
-          </div>
-          <button class="nav-arrow next" id="shot-next" type="button" aria-label="Siguiente captura">›</button>
-        </div>
-
-        <div class="shot-caption" id="shot-caption">
-          <strong>2:play</strong> · Visualizador en vivo al ritmo y mascota reaccionando
-        </div>
-      </div>
-    </section>
-
-    <!-- Funciones con micro-animaciones explicativas -->
-    <section class="panel reveal" id="funciones">
-      <h2 class="panel-title" data-i18n="secFeatures">[funciones]</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="card-top">
-            <span class="card-kicker" data-i18n="f1k">01 · motor nativo Rust</span>
-            <span class="mini-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          </div>
-          <h3 data-i18n="f1t">Audio limpio a 32 bits</h3>
-          <p data-i18n-html="f1p">Decodifica MP3, FLAC, WAV, M4A/AAC, ALAC, OGG, Opus, AIFF y MKV con remuestreo sinc, <strong>gapless</strong> sin silencios, claridad DSP, EQ de 10 bandas y limitador lookahead.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="card-kicker" data-i18n="f2k">02 · 5:dl integrado</span>
-            <span class="dl-bar-mini" aria-hidden="true"><i></i></span>
-          </div>
-          <h3 data-i18n="f2t">Descargas de YouTube</h3>
-          <p data-i18n-html="f2p">Pega cualquier enlace o usa <strong>Compartir</strong> desde YouTube. Guarda el audio original (Opus/AAC) sin recodificar ni perder calidad, con carátula y etiquetas automáticas.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="card-kicker" data-i18n="f3k">03 · 6:3d auriculares</span>
-            <span class="mini-radar" aria-hidden="true"></span>
-          </div>
-          <h3 data-i18n="f3t">Audio 3D binaural</h3>
-          <p data-i18n-html="f3p">Separa la canción en <strong>4 stems</strong> por señal (voz, batería, bajo y resto) y te deja mover cada orbe en un radar 360° con sala en tiempo real.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="card-kicker" data-i18n="f4k">04 · 3:mood offline</span>
-            <span class="mood-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          </div>
-          <h3 data-i18n="f4t">Modo ambiente inteligente</h3>
-          <p data-i18n-html="f4p">Analiza ritmo, energía, tonalidad y timbre directo en tu teléfono para clasificar en <strong>6 ánimos</strong> combinables y rellenar la cola sola.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="card-kicker" data-i18n="f5k">05 · 4:pet interactiva</span>
-          </div>
-          <h3 data-i18n="f5t">Mascota que baila y flota</h3>
-          <p data-i18n-html="f5p">Baila al compás según la intensidad de cada tema, conversa según lo que escuchas y puede <strong>flotar sobre otras apps</strong> con cierre rápido arrastrando abajo.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="card-kicker" data-i18n="f6k">06 · 11 visualizadores</span>
-          </div>
-          <h3 data-i18n="f6t">Fondo y notificación al ritmo</h3>
-          <p data-i18n-html="f6p">Estilos pixel art, anime y neón (<em>glitch wave, neon ring, synthwave, anime sakura, pixel city</em>…) con animación en la notificación y pantalla de bloqueo.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Estudio de mascota + Audio DSP (simétricos al píxel en móvil y desktop) -->
-    <div class="split">
-      <section class="panel reveal" id="mascota">
-        <h2 class="panel-title" data-i18n="secPet">[4:pet · estudio de mascota]</h2>
-        <p style="margin:0 0 12px; font-size:13px; color:var(--muted);" data-i18n-html="petIntro">
-          Empiezas gratis con <strong>bufanda</strong>, <strong>gorro</strong> y <strong>celeste</strong>, más 1 ranura en tu galería (ampliable hasta 6 con monedas ganadas escuchando música — también canjeables por <strong>12h sin banner por 150 ◎</strong>, <strong>sin pagos reales</strong>).
-        </p>
-        <div class="pet-modes">
-          <div class="mode-item">
-            <div class="mode-text">
-              <strong data-i18n="pm1t">3 mascotas de serie</strong>
-              <span data-i18n="pm1p">Bufanda, Gorro y Celeste listas al instalar.</span>
-            </div>
-            <span class="cost-chip free" data-i18n="freeChip">gratis</span>
-          </div>
-          <div class="mode-item">
-            <div class="mode-text">
-              <strong data-i18n="pm2t">Mascota en código (PetScript)</strong>
-              <span data-i18n="pm2p">Mini-lenguaje con curvas Bézier, tutorial de 6 pasos y animaciones automáticas.</span>
-            </div>
-            <span class="cost-chip">50 ◎</span>
-          </div>
-          <div class="mode-item">
-            <div class="mode-text">
-              <strong data-i18n="pm3t">Creador por partes + Foto→Chibi</strong>
-              <span data-i18n="pm3p">Combina peinados, ropa, accesorios y colores, o parte de una foto offline.</span>
-            </div>
-            <span class="cost-chip">90 ◎</span>
-          </div>
-          <div class="mode-item">
-            <div class="mode-text">
-              <strong data-i18n="pm4t">Imagen propia con recorte</strong>
-              <span data-i18n="pm4p">Recorte automático de fondo + goma/restaurar con zoom y borde sticker.</span>
-            </div>
-            <span class="cost-chip">120 ◎</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="panel reveal" id="audio">
-        <h2 class="panel-title" data-i18n="secAudio">[audio y cadena DSP]</h2>
-        <div class="dsp-flow" aria-label="Flujo de procesamiento de audio en Rust">
-          <div class="dsp-node">1. Rust<br>32-bit</div>
-          <div class="dsp-node" data-i18n-html="dsp2">2. EQ<br>10 bandas</div>
-          <div class="dsp-node" data-i18n-html="dsp3">3. Claridad<br>Mid/Side</div>
-          <div class="dsp-node" data-i18n-html="dsp4">4. Limitador<br>lookahead</div>
-        </div>
-        <div class="info-list">
-          <div class="info-row"><span class="k" data-i18n="ak1">decodificación</span><span class="v" data-i18n="av1">symphonia + libopus (motor Rust nativo)</span></div>
-          <div class="info-row"><span class="k" data-i18n="ak2">formatos</span><span class="v">mp3 · flac · wav · m4a/aac · alac · ogg · opus · aiff · mkv</span></div>
-          <div class="info-row"><span class="k" data-i18n="ak3">nivelación</span><span class="v" data-i18n="av3">EBU R128 opcional: sube canciones bajitas sin bajar las fuertes</span></div>
-          <div class="info-row"><span class="k" data-i18n="ak4">conversión</span><span class="v" data-i18n="av4">remuestreo sinc · mezcla ITU 5.1→estéreo · gapless</span></div>
-          <div class="info-row"><span class="k" data-i18n="ak5">paquete</span><span class="v">com.enrique179.hyprmusicplayer.full</span></div>
-          <div class="info-row"><span class="k" data-i18n="ak6">privacidad</span><span class="v" data-i18n="av6">sin cuentas ni servidores propios; tu música no sale del teléfono</span></div>
-        </div>
-      </section>
+    <!-- Sugerencia discreta para visitantes con navegador en otro idioma -->
+    <div class="lang-banner" id="lang-banner" role="region" aria-label="Language suggestion">
+      <span>Looking for English? <a href="en/" hreflang="en" lang="en" id="lang-banner-link">Switch to the English page →</a></span>
+      <button class="lang-close" id="lang-close" type="button" aria-label="Dismiss language notice">×</button>
     </div>
 
-    <!-- Instalación y verificación -->
-    <section class="panel reveal" id="instalar">
-      <h2 class="panel-title" data-i18n="secInstall">[cómo instalar en Android]</h2>
-      <div class="steps">
-        <div class="step">
-          <span class="step-num" data-i18n="st1n">paso 1</span>
-          <h3 data-i18n="st1t">Descarga el APK</h3>
-          <p data-i18n-html="st1p">Toca <strong>Descargar APK</strong> arriba para bajar <code>HYprMusicFull-v1.0.0.apk</code> directo desde GitHub Releases.</p>
+    <main class="main-stack">
+      <!-- Hero con capturas REALES de la app -->
+      <section class="panel focused hero" id="inicio">
+        <div class="hero-copy">
+          <div class="brand-row">
+            <svg class="app-icon" viewBox="0 0 108 108" role="img" aria-label="Icono de HYpr Music Full">
+              <defs>
+                <linearGradient id="icon-bg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#2E1065"/>
+                  <stop offset="0.6" stop-color="#0D0B16"/>
+                  <stop offset="1" stop-color="#07060C"/>
+                </linearGradient>
+                <linearGradient id="icon-fg" x1="30" y1="26" x2="78" y2="82" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#E9E4FF"/>
+                  <stop offset="0.55" stop-color="#B794F6"/>
+                  <stop offset="1" stop-color="#E879F9"/>
+                </linearGradient>
+              </defs>
+              <rect width="108" height="108" rx="22" fill="url(#icon-bg)"/>
+              <path fill="#5B21B6" d="M57.20,28.40h18.40v4.60h-18.40zM57.20,33.00h23.00v4.60h-23.00zM57.20,37.60h4.60v4.60h-4.60zM71.00,37.60h13.80v4.60h-13.80zM57.20,42.20h4.60v4.60h-4.60zM75.60,42.20h9.20v4.60h-9.20zM57.20,46.80h4.60v4.60h-4.60zM80.20,46.80h4.60v4.60h-4.60zM57.20,51.40h4.60v4.60h-4.60zM57.20,56.00h4.60v4.60h-4.60zM38.80,60.60h13.80v4.60h-13.80zM57.20,60.60h4.60v4.60h-4.60zM34.20,65.20h27.60v4.60h-27.60zM34.20,69.80h27.60v4.60h-27.60zM34.20,74.40h23.00v4.60h-23.00zM38.80,79.00h13.80v4.60h-13.80z"/>
+              <path fill="url(#icon-fg)" d="M55.20,26.40h18.40v4.60h-18.40zM55.20,31.00h23.00v4.60h-23.00zM55.20,35.60h4.60v4.60h-4.60zM69.00,35.60h13.80v4.60h-13.80zM55.20,40.20h4.60v4.60h-4.60zM73.60,40.20h9.20v4.60h-9.20zM55.20,44.80h4.60v4.60h-4.60zM78.20,44.80h4.60v4.60h-4.60zM55.20,49.40h4.60v4.60h-4.60zM55.20,54.00h4.60v4.60h-4.60zM36.80,58.60h13.80v4.60h-13.80zM55.20,58.60h4.60v4.60h-4.60zM32.20,63.20h27.60v4.60h-27.60zM32.20,67.80h27.60v4.60h-27.60zM32.20,72.40h23.00v4.60h-23.00zM36.80,77.00h13.80v4.60h-13.80z"/>
+            </svg>
+            <div>
+              <div class="badge">● Android 8.0+ · Gratis · Sin cuentas · ES / EN</div>
+              <h1>HYpr Music Full</h1>
+              <p class="hero-sub">Reproductor de música offline para Android · Rust DSP + Hyprland UI</p>
+            </div>
+          </div>
+
+          <p class="lead">
+            Reproductor de música local sin internet con estética <strong>Hyprland</strong> y motor nativo en <strong>Rust</strong> para FLAC, Opus y MP3.
+            Incluye <strong>11 visualizadores al ritmo</strong>, modo ambiente offline, <strong>audio 3D binaural</strong>,
+            <strong>descargas directas de YouTube</strong> y una <strong>mascota chibi</strong> que baila con tus canciones y flota sobre otras apps.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" id="dl-btn" href="https://github.com/Enrique179/hypr-music-player/releases/latest/download/HYprMusicFull-v1.0.0.apk">
+              ⬇ Descargar APK · v1.0.0
+            </a>
+            <a class="btn btn-itch" href="https://enrique179.itch.io/hypr-music-player" target="_blank" rel="noopener noreferrer">
+              ♥ itch.io · descargar o donar
+            </a>
+            <button class="btn btn-share" id="share-btn" type="button" aria-label="Compartir esta página">
+              ↗ compartir
+            </button>
+          </div>
+
+          <div class="dl-meta">
+            <div class="meta-box"><span class="mk">versión</span><span class="mv" id="dl-ver">v1.0.0</span></div>
+            <div class="meta-box"><span class="mk">tamaño</span><span class="mv" id="dl-size">16,10 MB</span></div>
+            <div class="meta-box"><span class="mk">android</span><span class="mv">8.0+ · 64-bit</span></div>
+          </div>
+
+          <div class="tags-grid">
+            <span class="pill v">motor Rust 32-bit</span>
+            <span class="pill p">YouTube en 5:dl</span>
+            <span class="pill m">mascota + editor</span>
+            <span class="pill">audio 3D binaural</span>
+            <span class="pill">EQ 10 bandas</span>
+            <span class="pill">español + english</span>
+          </div>
+
+          <!-- Puente rápido PC → Android (visible solo en escritorio) -->
+          <div class="qr-card" aria-label="Código QR para abrir en Android">
+            <svg class="qr-svg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR para abrir HYpr Music Full en Android"><rect width="33" height="33" rx="2" fill="#FFFFFF"/><path fill="#0D0B16" d="M2,2h7v1h-7zM12,2h1v1h-1zM17,2h1v1h-1zM19,2h3v1h-3zM24,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h3v1h-3zM15,3h1v1h-1zM17,3h1v1h-1zM19,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM10,4h1v1h-1zM16,4h1v1h-1zM19,4h2v1h-2zM22,4h1v1h-1zM24,4h1v1h-1zM26,4h3v1h-3zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM11,5h1v1h-1zM14,5h1v1h-1zM16,5h3v1h-3zM20,5h3v1h-3zM24,5h1v1h-1zM26,5h3v1h-3zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM10,6h3v1h-3zM14,6h1v1h-1zM16,6h3v1h-3zM24,6h1v1h-1zM26,6h3v1h-3zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM12,7h1v1h-1zM14,7h5v1h-5zM20,7h2v1h-2zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h7v1h-7zM10,9h1v1h-1zM12,9h2v1h-2zM16,9h2v1h-2zM19,9h2v1h-2zM2,10h2v1h-2zM5,10h1v1h-1zM8,10h2v1h-2zM13,10h6v1h-6zM21,10h1v1h-1zM24,10h3v1h-3zM28,10h2v1h-2zM3,11h1v1h-1zM11,11h1v1h-1zM13,11h3v1h-3zM18,11h2v1h-2zM22,11h1v1h-1zM24,11h1v1h-1zM27,11h1v1h-1zM30,11h1v1h-1zM4,12h2v1h-2zM7,12h4v1h-4zM13,12h2v1h-2zM16,12h1v1h-1zM18,12h4v1h-4zM25,12h5v1h-5zM5,13h3v1h-3zM9,13h7v1h-7zM17,13h2v1h-2zM26,13h1v1h-1zM28,13h2v1h-2zM2,14h3v1h-3zM8,14h1v1h-1zM10,14h1v1h-1zM12,14h9v1h-9zM22,14h3v1h-3zM27,14h1v1h-1zM29,14h2v1h-2zM3,15h1v1h-1zM10,15h1v1h-1zM13,15h1v1h-1zM15,15h1v1h-1zM18,15h1v1h-1zM21,15h2v1h-2zM2,16h1v1h-1zM6,16h6v1h-6zM13,16h1v1h-1zM16,16h1v1h-1zM18,16h1v1h-1zM23,16h3v1h-3zM27,16h4v1h-4zM2,17h1v1h-1zM6,17h1v1h-1zM14,17h3v1h-3zM19,17h1v1h-1zM22,17h1v1h-1zM25,17h1v1h-1zM27,17h1v1h-1zM29,17h1v1h-1zM2,18h10v1h-10zM13,18h2v1h-2zM18,18h2v1h-2zM22,18h2v1h-2zM25,18h1v1h-1zM29,18h1v1h-1zM3,19h1v1h-1zM5,19h3v1h-3zM10,19h1v1h-1zM12,19h2v1h-2zM15,19h1v1h-1zM18,19h2v1h-2zM22,19h4v1h-4zM27,19h1v1h-1zM30,19h1v1h-1zM2,20h1v1h-1zM4,20h1v1h-1zM7,20h4v1h-4zM14,20h1v1h-1zM16,20h1v1h-1zM18,20h1v1h-1zM20,20h1v1h-1zM23,20h2v1h-2zM29,20h2v1h-2zM6,21h2v1h-2zM12,21h1v1h-1zM17,21h4v1h-4zM24,21h1v1h-1zM26,21h1v1h-1zM29,21h2v1h-2zM2,22h2v1h-2zM5,22h4v1h-4zM10,22h1v1h-1zM12,22h2v1h-2zM15,22h2v1h-2zM21,22h6v1h-6zM28,22h1v1h-1zM10,23h1v1h-1zM12,23h1v1h-1zM14,23h1v1h-1zM18,23h1v1h-1zM22,23h1v1h-1zM26,23h1v1h-1zM28,23h3v1h-3zM2,24h7v1h-7zM10,24h1v1h-1zM12,24h1v1h-1zM15,24h1v1h-1zM18,24h2v1h-2zM22,24h1v1h-1zM24,24h1v1h-1zM26,24h1v1h-1zM29,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM12,25h1v1h-1zM14,25h4v1h-4zM20,25h3v1h-3zM26,25h3v1h-3zM30,25h1v1h-1zM2,26h1v1h-1zM4,26h3v1h-3zM8,26h1v1h-1zM11,26h2v1h-2zM14,26h2v1h-2zM17,26h1v1h-1zM19,26h2v1h-2zM22,26h5v1h-5zM29,26h1v1h-1zM2,27h1v1h-1zM4,27h3v1h-3zM8,27h1v1h-1zM10,27h2v1h-2zM14,27h1v1h-1zM21,27h9v1h-9zM2,28h1v1h-1zM4,28h3v1h-3zM8,28h1v1h-1zM11,28h3v1h-3zM18,28h1v1h-1zM21,28h1v1h-1zM23,28h1v1h-1zM26,28h3v1h-3zM30,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM10,29h1v1h-1zM13,29h1v1h-1zM15,29h3v1h-3zM19,29h2v1h-2zM22,29h2v1h-2zM29,29h1v1h-1zM2,30h7v1h-7zM10,30h4v1h-4zM17,30h1v1h-1zM19,30h1v1h-1zM21,30h3v1h-3zM25,30h3v1h-3zM29,30h1v1h-1z"/></svg>
+            <div class="qr-copy">
+              <div class="qr-title">▸ ¿Estás en PC? Ábrela en tu Android</div>
+              <p class="qr-desc">Escanea el QR con la cámara de tu celular para abrir esta página y descargar el APK en un toque.</p>
+            </div>
+          </div>
         </div>
-        <div class="step">
-          <span class="step-num" data-i18n="st2n">paso 2</span>
-          <h3 data-i18n="st2t">Permite instalar apps</h3>
-          <p data-i18n-html="st2p">Al abrir el archivo en <em>Descargas</em>, acepta <em>«Instalar aplicaciones desconocidas»</em> para tu navegador (aviso estándar fuera de Play Store).</p>
+
+        <!-- Carrusel interactivo de CAPTURAS REALES -->
+        <div class="showcase">
+          <div class="shot-tabs" role="tablist" aria-label="Capturas reales de HYpr Music Full">
+            <button class="shot-tab active" data-i="0" type="button" role="tab" aria-selected="true">2:play</button>
+            <button class="shot-tab" data-i="1" type="button" role="tab" aria-selected="false">1:lib</button>
+            <button class="shot-tab" data-i="2" type="button" role="tab" aria-selected="false">3:mood</button>
+            <button class="shot-tab" data-i="3" type="button" role="tab" aria-selected="false">4:pet</button>
+            <button class="shot-tab" data-i="4" type="button" role="tab" aria-selected="false">6:3d</button>
+          </div>
+
+          <div class="phone-frame" id="phone-frame">
+            <button class="nav-arrow prev" id="shot-prev" type="button" aria-label="Captura anterior">‹</button>
+            <div class="phone-viewport">
+              <img class="shot-img active" src="img/play.jpg" width="540" height="1200" fetchpriority="high" decoding="async" alt="Reproductor HYpr Music Full en 2:play con visualizador glitch wave en vivo y mascota chibi bailando" loading="eager">
+              <img class="shot-img" src="img/lib.jpg" width="540" height="1200" decoding="async" alt="Biblioteca de música offline en 1:lib con búsqueda instantánea y filtros por ánimo" loading="lazy">
+              <img class="shot-img" src="img/mood.jpg" width="540" height="1200" decoding="async" alt="Modo ambiente offline 3:mood con 6 ánimos combinables y mascota saludando" loading="lazy">
+              <img class="shot-img" src="img/pet.jpg" width="540" height="1200" decoding="async" alt="Estudio de mascota 4:pet con monedas, bufanda, gorro, celeste y creadores personalizados" loading="lazy">
+              <img class="shot-img" src="img/spatial.jpg" width="540" height="1200" decoding="async" alt="Audio 3D binaural 6:3d con radar 360 grados para mover voz, batería, bajo y resto" loading="lazy">
+            </div>
+            <button class="nav-arrow next" id="shot-next" type="button" aria-label="Siguiente captura">›</button>
+          </div>
+
+          <div class="shot-caption" id="shot-caption">
+            <strong>2:play</strong> · Visualizador en vivo al ritmo y mascota reaccionando
+          </div>
         </div>
-        <div class="step">
-          <span class="step-num" data-i18n="st3n">paso 3</span>
-          <h3 data-i18n="st3t">Concede permiso de audio</h3>
-          <p data-i18n-html="st3p">Abre <strong>HYpr Music Full</strong>, concede lectura de música local y listo: tu biblioteca y mascota arrancan al instante.</p>
+      </section>
+
+      <!-- Funciones con micro-animaciones explicativas -->
+      <section class="panel reveal" id="funciones">
+        <h2 class="panel-title">[funciones]</h2>
+        <div class="grid">
+          <article class="card">
+            <div class="card-top">
+              <span class="card-kicker">01 · motor nativo Rust</span>
+              <span class="mini-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <h3>Audio limpio a 32 bits</h3>
+            <p>Decodifica MP3, FLAC, WAV, M4A/AAC, ALAC, OGG, Opus, AIFF y MKV con remuestreo sinc, <strong>gapless</strong> sin silencios, claridad DSP, EQ de 10 bandas y limitador lookahead.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="card-kicker">02 · 5:dl integrado</span>
+              <span class="dl-bar-mini" aria-hidden="true"><i></i></span>
+            </div>
+            <h3>Descargas de YouTube</h3>
+            <p>Pega cualquier enlace o usa <strong>Compartir</strong> desde YouTube. Guarda el audio original (Opus/AAC) sin recodificar ni perder calidad, con carátula y etiquetas automáticas.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="card-kicker">03 · 6:3d auriculares</span>
+              <span class="mini-radar" aria-hidden="true"></span>
+            </div>
+            <h3>Audio 3D binaural</h3>
+            <p>Separa la canción en <strong>4 stems</strong> por señal (voz, batería, bajo y resto) y te deja mover cada orbe en un radar 360° con sala en tiempo real.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="card-kicker">04 · 3:mood offline</span>
+              <span class="mood-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <h3>Modo ambiente inteligente</h3>
+            <p>Analiza ritmo, energía, tonalidad y timbre directo en tu teléfono para clasificar en <strong>6 ánimos</strong> combinables y rellenar la cola sola.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="card-kicker">05 · 4:pet interactiva</span>
+            </div>
+            <h3>Mascota que baila y flota</h3>
+            <p>Baila al compás según la intensidad de cada tema, conversa según lo que escuchas y puede <strong>flotar sobre otras apps</strong> con cierre rápido arrastrando abajo.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="card-kicker">06 · 11 visualizadores</span>
+            </div>
+            <h3>Fondo y notificación al ritmo</h3>
+            <p>Estilos pixel art, anime y neón (<em>glitch wave, neon ring, synthwave, anime sakura, pixel city</em>…) con animación en la notificación y pantalla de bloqueo.</p>
+          </article>
         </div>
+      </section>
+
+      <!-- Estudio de mascota + Audio DSP (simétricos al píxel en móvil y desktop) -->
+      <div class="split">
+        <section class="panel reveal" id="mascota">
+          <h2 class="panel-title">[4:pet · estudio de mascota]</h2>
+          <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">
+            Empiezas gratis con <strong>bufanda</strong>, <strong>gorro</strong> y <strong>celeste</strong>, más 1 ranura en tu galería (ampliable hasta 6 con monedas ganadas escuchando música — también canjeables por <strong>12h sin banner por 150 ◎</strong>, <strong>sin pagos reales</strong>).
+          </p>
+          <div class="pet-modes">
+            <div class="mode-item">
+              <div class="mode-text">
+                <strong>3 mascotas de serie</strong>
+                <span>Bufanda, Gorro y Celeste listas al instalar.</span>
+              </div>
+              <span class="cost-chip free">gratis</span>
+            </div>
+            <div class="mode-item">
+              <div class="mode-text">
+                <strong>Mascota en código (PetScript)</strong>
+                <span>Mini-lenguaje con curvas Bézier, tutorial de 6 pasos y animaciones automáticas.</span>
+              </div>
+              <span class="cost-chip">50 ◎</span>
+            </div>
+            <div class="mode-item">
+              <div class="mode-text">
+                <strong>Creador por partes + Foto→Chibi</strong>
+                <span>Combina peinados, ropa, accesorios y colores, o parte de una foto offline.</span>
+              </div>
+              <span class="cost-chip">90 ◎</span>
+            </div>
+            <div class="mode-item">
+              <div class="mode-text">
+                <strong>Imagen propia con recorte</strong>
+                <span>Recorte automático de fondo + goma/restaurar con zoom y borde sticker.</span>
+              </div>
+              <span class="cost-chip">120 ◎</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel reveal" id="audio">
+          <h2 class="panel-title">[audio y cadena DSP]</h2>
+          <div class="dsp-flow" aria-label="Flujo de procesamiento de audio en Rust">
+            <div class="dsp-node">1. Rust<br>32-bit</div>
+            <div class="dsp-node">2. EQ<br>10 bandas</div>
+            <div class="dsp-node">3. Claridad<br>Mid/Side</div>
+            <div class="dsp-node">4. Limitador<br>lookahead</div>
+          </div>
+          <div class="info-list">
+            <div class="info-row"><span class="k">decodificación</span><span class="v">symphonia + libopus (motor Rust nativo)</span></div>
+            <div class="info-row"><span class="k">formatos</span><span class="v">mp3 · flac · wav · m4a/aac · alac · ogg · opus · aiff · mkv</span></div>
+            <div class="info-row"><span class="k">nivelación</span><span class="v">EBU R128 opcional: sube canciones bajitas sin bajar las fuertes</span></div>
+            <div class="info-row"><span class="k">conversión</span><span class="v">remuestreo sinc · mezcla ITU 5.1→estéreo · gapless</span></div>
+            <div class="info-row"><span class="k">paquete</span><span class="v">com.enrique179.hyprmusicplayer.full</span></div>
+            <div class="info-row"><span class="k">privacidad</span><span class="v">sin cuentas ni servidores propios; tu música no sale del teléfono</span></div>
+          </div>
+        </section>
       </div>
 
-      <details style="margin-top:4px;">
-        <summary style="cursor:pointer; font-family:var(--mono); font-size:11.5px; color:var(--violet); user-select:none; padding:4px 0;" data-i18n="shaSummary">
-          ▸ Verificación de integridad (SHA-256) y actualizaciones con Obtainium
-        </summary>
-        <div class="hash-box" style="margin-top:8px;">
-          <div class="hash-head">
-            <span style="color:var(--muted);" id="sha-label" data-i18n="shaLabel">SHA-256 oficial (v1.0.0)</span>
-            <button class="copy-btn" id="copy-sha" type="button" data-i18n="copyBtn">copiar</button>
+      <!-- Instalación y verificación -->
+      <section class="panel reveal" id="instalar">
+        <h2 class="panel-title">[cómo instalar en Android]</h2>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">paso 1</span>
+            <h3>Descarga el APK</h3>
+            <p>Toca <strong>Descargar APK</strong> arriba para bajar <code>HYprMusicFull-v1.0.0.apk</code> directo desde GitHub Releases.</p>
           </div>
-          <div class="hash-val" id="sha-val">3661954d28d531c98641aad8ba63b6c3c68fd39ce4f983af0694fb3233b9331a</div>
+          <div class="step">
+            <span class="step-num">paso 2</span>
+            <h3>Permite instalar apps</h3>
+            <p>Al abrir el archivo en <em>Descargas</em>, acepta <em>«Instalar aplicaciones desconocidas»</em> para tu navegador (aviso estándar fuera de Play Store).</p>
+          </div>
+          <div class="step">
+            <span class="step-num">paso 3</span>
+            <h3>Concede permiso de audio</h3>
+            <p>Abre <strong>HYpr Music Full</strong>, concede lectura de música local y listo: tu biblioteca y mascota arrancan al instante.</p>
+          </div>
         </div>
-        <p style="margin:8px 0 0; font-family:var(--mono); font-size:11px; color:var(--muted); overflow-wrap:anywhere;" data-i18n-html="obtainiumHint">
-          Si usas <strong>Obtainium</strong> en Android, añade <code>https://github.com/Enrique179/hypr-music-player</code> para recibir futuras versiones automáticamente.
-        </p>
-      </details>
-    </section>
+
+        <details style="margin-top:4px;">
+          <summary style="cursor:pointer; font-family:var(--mono); font-size:11.5px; color:var(--violet); user-select:none; padding:4px 0;">
+            ▸ Verificación de integridad (SHA-256) y actualizaciones con Obtainium
+          </summary>
+          <div class="hash-box" style="margin-top:8px;">
+            <div class="hash-head">
+              <span style="color:var(--muted);" id="sha-label">SHA-256 oficial (v1.0.0)</span>
+              <button class="copy-btn" id="copy-sha" type="button">copiar</button>
+            </div>
+            <div class="hash-val" id="sha-val">3661954d28d531c98641aad8ba63b6c3c68fd39ce4f983af0694fb3233b9331a</div>
+          </div>
+          <div class="obtainium-row">
+            <span>Si usas <strong>Obtainium</strong> en Android, añade <code>https://github.com/Enrique179/hypr-music-player</code> para recibir futuras versiones automáticamente.</span>
+            <button class="copy-btn" id="copy-obt" type="button">copiar URL</button>
+          </div>
+        </details>
+      </section>
+
+      <!-- Preguntas frecuentes (FAQ indexable) -->
+      <section class="panel reveal" id="faq">
+        <h2 class="panel-title">[6:faq · preguntas frecuentes]</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>¿Funciona sin internet y sin crear cuentas?</summary>
+            <p class="faq-body">Sí. Tu biblioteca local, el motor de audio en Rust, el ecualizador, el Audio 3D binaural, los 11 visualizadores, el modo ambiente de 6 ánimos y la mascota funcionan <strong>100 % sin internet</strong> y sin cuentas ni servidores propios. Solo se usa red si decides descargar audio de YouTube, buscar carátulas/metadatos o ver anuncios opcionales.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Por qué sale «Instalar aplicaciones desconocidas»? ¿Es seguro?</summary>
+            <p class="faq-body">Android muestra ese aviso estándar con cualquier app instalada fuera de Google Play Store. El APK oficial se descarga directo desde <strong>GitHub Releases</strong>, está firmado criptográficamente y puedes verificar su huella <strong>SHA-256</strong> en la sección de instalación antes de abrirlo.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Qué formatos soporta y qué aporta el motor en Rust?</summary>
+            <p class="faq-body">Decodifica <strong>MP3, FLAC, WAV, M4A/AAC, ALAC, OGG, Opus, AIFF y MKV/WebM</strong> mediante un motor nativo en Rust (<code>symphonia</code> + <code>libopus</code> + Oboe) a 32 bits en coma flotante, con remuestreo sinc, reproducción gapless, EQ de 10 bandas, claridad DSP Mid/Side, nivelación opcional EBU R128 y limitador lookahead.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Necesito auriculares para usar el Audio 3D binaural?</summary>
+            <p class="faq-body">Sí, el modo <code>6:3d</code> está pensado para auriculares (con cable o Bluetooth). Separa cada canción en tiempo real en <strong>4 stems por DSP</strong> —voz, batería, bajo y resto— sin IA pesada y aplica retardo interaural, sombra craneal y sala 360° al arrastrar cada orbe.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Es gratis de verdad? ¿Cómo funcionan las monedas?</summary>
+            <p class="faq-body">Es <strong>100 % gratis</strong> y no tiene pagos con dinero real. Incluye un banner discreto abajo y monedas virtuales que ganas entrando a diario, escuchando música o viendo vídeos bonificados opcionales. Con ellas puedes crear mascotas, ampliar ranuras o canjear <strong>12 h sin banner por 150 ◎</strong> (acumulable hasta 48 h).</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cómo actualizo sin perder mis mascotas ni monedas?</summary>
+            <p class="faq-body">Solo instala el nuevo APK encima de la versión anterior desde esta web o añade <code>https://github.com/Enrique179/hypr-music-player</code> en <strong>Obtainium</strong> para actualizar automáticamente. Tu biblioteca, estadísticas, mascotas creadas y monedas se conservan intactas.</p>
+          </details>
+        </div>
+      </section>
+    </main>
 
     <footer>
       <span>HYpr Music Player · Rust + Kotlin/Compose</span>
       <div class="footer-links">
+        <a href="en/" hreflang="en" lang="en">English</a>
         <a href="https://enrique179.itch.io/hypr-music-player" target="_blank" rel="noopener noreferrer">itch.io</a>
-        <a href="https://enrique179.github.io/hypr-music-player-privacy/" target="_blank" rel="noopener noreferrer" data-i18n="privacyLink">privacidad</a>
+        <a href="https://enrique179.github.io/hypr-music-player-privacy/" target="_blank" rel="noopener noreferrer">privacidad</a>
         <a href="mailto:hyprmusicplayer@gmail.com">hyprmusicplayer@gmail.com</a>
       </div>
     </footer>
@@ -1254,7 +1535,7 @@
   <div class="mobile-dock" id="mobile-dock" aria-label="Descarga rápida">
     <div class="dock-info">
       <strong>HYpr Music Full</strong>
-      <span id="dock-meta" data-i18n="dockMeta">Android 8.0+ · Gratis</span>
+      <span id="dock-meta">Android 8.0+ · Gratis</span>
     </div>
     <a class="btn btn-primary dock-btn" id="dock-dl" href="https://github.com/Enrique179/hypr-music-player/releases/latest/download/HYprMusicFull-v1.0.0.apk">
       ⬇ APK · v1.0.0
@@ -1263,132 +1544,36 @@
 
   <script>
     (() => {
-      // 0. Idioma automático (ES/EN) + conmutador manual
-      const EN_TEXT = {
-        ws1: "1:home", ws2: "2:features", ws3: "3:pet", ws4: "4:audio", ws5: "5:install",
-        badge: "● Android 8.0+ · Free · No accounts · EN / ES",
-        itchBtn: "♥ itch.io · download or donate",
-        metaVer: "version", metaSize: "size",
-        tag1: "32-bit Rust engine", tag2: "YouTube in 5:dl", tag3: "pet + code editor",
-        tag4: "3D binaural audio", tag5: "10-band EQ", tag6: "english + español",
-        qrTitle: "▸ On desktop? Open on your Android",
-        qrDesc: "Scan this QR with your phone camera to open this page and download the APK in one tap.",
-        dockMeta: "Android 8.0+ · Free",
-        secFeatures: "[features]",
-        f1k: "01 · native Rust engine", f1t: "Clean 32-bit audio",
-        f2k: "02 · built-in 5:dl", f2t: "YouTube downloads",
-        f3k: "03 · 6:3d headphones", f3t: "3D binaural audio",
-        f4k: "04 · offline 3:mood", f4t: "Smart mood mode",
-        f5k: "05 · interactive 4:pet", f5t: "Dancing & floating pet",
-        f6k: "06 · 11 visualizers", f6t: "Beat-synced UI & lock screen",
-        secPet: "[4:pet · pet studio]",
-        pm1t: "3 built-in pets", pm1p: "Scarf, Beanie, and Celeste ready out of the box.", freeChip: "free",
-        pm2t: "Code pet (PetScript)", pm2p: "Declarative mini-language with Bézier curves, 6-step tutorial, and auto animations.",
-        pm3t: "Parts creator + Photo→Chibi", pm3p: "Mix hairstyles, outfits, accessories, and colors, or extract a palette offline from a photo.",
-        pm4t: "Custom cutout image", pm4p: "Offline auto background removal + eraser/restore brush with zoom and sticker border.",
-        secAudio: "[audio & DSP chain]",
-        ak1: "decoding", av1: "symphonia + libopus (native Rust engine)",
-        ak2: "formats",
-        ak3: "loudness", av3: "optional EBU R128: boosts quiet songs without lowering loud tracks",
-        ak4: "resampling", av4: "sinc resampler · ITU 5.1→stereo downmix · gapless",
-        ak5: "package",
-        ak6: "privacy", av6: "no accounts, no servers; your local music never leaves your phone",
-        secInstall: "[how to install on Android]",
-        st1n: "step 1", st1t: "Download the APK",
-        st2n: "step 2", st2t: "Allow APK installs",
-        st3n: "step 3", st3t: "Grant audio permission",
-        shaSummary: "▸ Integrity verification (SHA-256) & Obtainium auto-updates",
-        shaLabel: "Official SHA-256 (v1.0.0)",
-        copyBtn: "copy",
-        privacyLink: "privacy",
-      };
-      const EN_HTML = {
-        lead: 'Local Android music player with a <strong>Hyprland</strong> aesthetic and a native <strong>Rust</strong> audio engine. Includes <strong>11 beat-synced visualizers</strong>, offline mood mode, <strong>3D binaural audio</strong>, <strong>direct YouTube downloads</strong>, and a <strong>chibi mascot</strong> that dances to your songs and floats over other apps.',
-        f1p: 'Decodes MP3, FLAC, WAV, M4A/AAC, ALAC, OGG, Opus, AIFF, and MKV with sinc resampling, seamless <strong>gapless</strong> playback, clarity DSP, 10-band EQ, and lookahead limiter.',
-        f2p: 'Paste any link or use <strong>Share</strong> from YouTube. Saves the original audio stream (Opus/AAC) without re-encoding, with cover art and metadata tags.',
-        f3p: 'Splits tracks into <strong>4 stems</strong> via DSP (vocals, drums, bass, and other) so you can drag each orb on a real-time 360° binaural radar.',
-        f4p: 'Analyzes tempo, energy, key, and timbre offline on your phone into <strong>6 combinable moods</strong> with an auto-refilling queue.',
-        f5p: 'Dances in sync with song intensity, reacts to what you listen to, and can <strong>float over other apps</strong> with quick drag-down dismiss.',
-        f6p: 'Pixel art, anime, and neon themes (<em>glitch wave, neon ring, synthwave, anime sakura, pixel city</em>…) animating both the app and lock-screen notification.',
-        petIntro: 'Start free with <strong>Scarf</strong>, <strong>Beanie</strong>, and <strong>Celeste</strong>, plus 1 gallery slot (expandable to 6 with coins earned listening to music — also redeemable for <strong>12h ad-free for 150 ◎</strong>, <strong>no real-money purchases</strong>).',
-        dsp2: '2. EQ<br>10 bands',
-        dsp3: '3. Clarity<br>Mid/Side',
-        dsp4: '4. Limiter<br>lookahead',
-        st1p: 'Tap <strong>Download APK</strong> above to grab <code>HYprMusicFull-v1.0.0.apk</code> straight from GitHub Releases.',
-        st2p: 'Open the file in <em>Downloads</em> and allow <em>“Install unknown apps”</em> for your browser (standard Android prompt outside Play Store).',
-        st3p: 'Open <strong>HYpr Music Full</strong>, grant local audio access, and your library and pet come alive right away.',
-        obtainiumHint: 'If you use <strong>Obtainium</strong> on Android, add <code>https://github.com/Enrique179/hypr-music-player</code> to receive future updates automatically.',
-      };
-      const CAPTIONS = {
-        es: [
-          "<strong>2:play</strong> · Visualizador en vivo al ritmo y mascota reaccionando",
-          "<strong>1:lib</strong> · Biblioteca local rápida con búsqueda y filtros por ánimo",
-          "<strong>3:mood</strong> · 6 ánimos calculados offline + mascota saludando",
-          "<strong>4:pet</strong> · Monedas, recompensas, galería y creadores de mascotas",
-          "<strong>6:3d</strong> · Radar binaural con 4 stems (voz, batería, bajo y resto)"
-        ],
-        en: [
-          "<strong>2:play</strong> · Live beat-synced visualizer & reacting mascot",
-          "<strong>1:lib</strong> · Fast local library with search & mood filters",
-          "<strong>3:mood</strong> · 6 offline moods + mascot waving hello",
-          "<strong>4:pet</strong> · Coins, rewards, pet gallery & custom creators",
-          "<strong>6:3d</strong> · Binaural 4-stem radar (vocals, drums, bass & other)"
-        ]
-      };
-
-      const ES_TEXT = {};
-      const ES_HTML = {};
-      document.querySelectorAll("[data-i18n]").forEach(el => { ES_TEXT[el.dataset.i18n] = el.textContent; });
-      document.querySelectorAll("[data-i18n-html]").forEach(el => { ES_HTML[el.dataset.i18nHtml] = el.innerHTML; });
-
-      let currentVer = "v1.0.0";
-      let currentSizeMb = null;
-      let lang = "es";
-      try {
-        const saved = localStorage.getItem("hypr-lang");
-        if (saved === "es" || saved === "en") lang = saved;
-        else lang = /^es\b/i.test(navigator.language || "es") ? "es" : "en";
-      } catch (_) {
-        lang = /^es\b/i.test(navigator.language || "es") ? "es" : "en";
-      }
+      const CAPTIONS = [
+        "<strong>2:play</strong> · Visualizador en vivo al ritmo y mascota reaccionando",
+        "<strong>1:lib</strong> · Biblioteca local rápida con búsqueda y filtros por ánimo",
+        "<strong>3:mood</strong> · 6 ánimos calculados offline + mascota saludando",
+        "<strong>4:pet</strong> · Monedas, recompensas, galería y creadores de mascotas",
+        "<strong>6:3d</strong> · Radar binaural con 4 stems (voz, batería, bajo y resto)"
+      ];
 
       const dlBtn = document.getElementById("dl-btn");
       const dockDl = document.getElementById("dock-dl");
       const mobileDock = document.getElementById("mobile-dock");
-      const langBtn = document.getElementById("lang-btn");
       const copyBtn = document.getElementById("copy-sha");
+      const copyObt = document.getElementById("copy-obt");
+      const shareBtn = document.getElementById("share-btn");
+      const langBanner = document.getElementById("lang-banner");
+      const langClose = document.getElementById("lang-close");
       let idx = 0;
 
-      const updateDynamicLabels = () => {
-        dlBtn.textContent = lang === "en" ? `⬇ Download APK · ${currentVer}` : `⬇ Descargar APK · ${currentVer}`;
-        dockDl.textContent = `⬇ APK · ${currentVer}`;
-        if (currentSizeMb !== null) {
-          document.getElementById("dl-size").textContent = lang === "en" ? `${currentSizeMb} MB` : `${currentSizeMb.replace(".", ",")} MB`;
+      // 0. Sugerencia discreta de idioma inglés si el navegador no está en español (sin redirigir)
+      try {
+        const dismissed = sessionStorage.getItem("hypr-lang-dismiss") === "1";
+        const navLang = navigator.language || "es";
+        if (!dismissed && !/^es\b/i.test(navLang)) {
+          langBanner.classList.add("show");
         }
-        document.getElementById("sha-label").textContent = lang === "en" ? `Official SHA-256 (${currentVer})` : `SHA-256 oficial (${currentVer})`;
-      };
-
-      const applyLang = (next, persist = false) => {
-        lang = next;
-        document.documentElement.lang = lang;
-        document.title = lang === "en"
-          ? "HYpr Music Full — Local Android Music Player"
-          : "HYpr Music Full — Reproductor local para Android";
-        langBtn.textContent = lang === "en" ? "ES" : "EN";
-        document.querySelectorAll("[data-i18n]").forEach(el => {
-          const key = el.dataset.i18n;
-          el.textContent = lang === "en" ? (EN_TEXT[key] ?? ES_TEXT[key]) : ES_TEXT[key];
+        langClose.addEventListener("click", () => {
+          langBanner.classList.remove("show");
+          sessionStorage.setItem("hypr-lang-dismiss", "1");
         });
-        document.querySelectorAll("[data-i18n-html]").forEach(el => {
-          const key = el.dataset.i18nHtml;
-          el.innerHTML = lang === "en" ? (EN_HTML[key] ?? ES_HTML[key]) : ES_HTML[key];
-        });
-        document.getElementById("shot-caption").innerHTML = CAPTIONS[lang][idx];
-        updateDynamicLabels();
-        if (persist) { try { localStorage.setItem("hypr-lang", lang); } catch (_) {} }
-      };
-
-      langBtn.addEventListener("click", () => applyLang(lang === "en" ? "es" : "en", true));
+      } catch (_) {}
 
       // 1. Auto-actualizar versión/tamaño desde el último GitHub Release
       fetch("https://api.github.com/repos/Enrique179/hypr-music-player/releases/latest")
@@ -1399,13 +1584,16 @@
           if (!apk) return;
           const allowedPrefix = "https://github.com/Enrique179/hypr-music-player/releases/download/";
           if (typeof apk.browser_download_url !== "string" || !apk.browser_download_url.startsWith(allowedPrefix)) return;
-          currentVer = rel.tag_name || "v1.0.0";
-          currentSizeMb = (apk.size / (1024 * 1024)).toFixed(2);
+          const ver = rel.tag_name || "v1.0.0";
+          const sizeMb = (apk.size / (1024 * 1024)).toFixed(2).replace(".", ",");
           dlBtn.href = apk.browser_download_url;
           dockDl.href = apk.browser_download_url;
-          document.getElementById("dl-ver").textContent = currentVer;
-          document.getElementById("bar-ver").textContent = currentVer;
-          updateDynamicLabels();
+          dlBtn.textContent = `⬇ Descargar APK · ${ver}`;
+          dockDl.textContent = `⬇ APK · ${ver}`;
+          document.getElementById("dl-ver").textContent = ver;
+          document.getElementById("bar-ver").textContent = ver;
+          document.getElementById("dl-size").textContent = `${sizeMb} MB`;
+          document.getElementById("sha-label").textContent = `SHA-256 oficial (${ver})`;
         })
         .catch(() => {});
 
@@ -1418,8 +1606,12 @@
       const showShot = (next, userAction = false) => {
         idx = (next + imgs.length) % imgs.length;
         imgs.forEach((im, i) => im.classList.toggle("active", i === idx));
-        tabs.forEach((tb, i) => tb.classList.toggle("active", i === idx));
-        captionEl.innerHTML = CAPTIONS[lang][idx];
+        tabs.forEach((tb, i) => {
+          const active = i === idx;
+          tb.classList.toggle("active", active);
+          tb.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        captionEl.innerHTML = CAPTIONS[idx];
         if (userAction && autoTimer) { clearInterval(autoTimer); autoTimer = null; }
       };
 
@@ -1427,7 +1619,6 @@
       document.getElementById("shot-prev").addEventListener("click", () => showShot(idx - 1, true));
       document.getElementById("shot-next").addEventListener("click", () => showShot(idx + 1, true));
 
-      // Swipe táctil en móvil
       const frame = document.getElementById("phone-frame");
       let startX = 0;
       frame.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, { passive: true });
@@ -1440,17 +1631,35 @@
         autoTimer = setInterval(() => showShot(idx + 1, false), 4500);
       }
 
-      // 3. Copiar SHA-256
+      // 3. Copiar SHA-256, URL de Obtainium y botón Compartir
+      const flashCopied = (btn, orig, ok) => {
+        btn.textContent = ok;
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      };
+
       copyBtn.addEventListener("click", () => {
         const txt = document.getElementById("sha-val").textContent.trim();
-        navigator.clipboard?.writeText(txt).then(() => {
-          copyBtn.textContent = lang === "en" ? "✓ copied" : "✓ copiado";
-          setTimeout(() => { copyBtn.textContent = lang === "en" ? "copy" : "copiar"; }, 1800);
-        });
+        navigator.clipboard?.writeText(txt).then(() => flashCopied(copyBtn, "copiar", "✓ copiado"));
       });
 
-      // Aplicar idioma inicial detectado
-      applyLang(lang, false);
+      copyObt.addEventListener("click", () => {
+        navigator.clipboard?.writeText("https://github.com/Enrique179/hypr-music-player")
+          .then(() => flashCopied(copyObt, "copiar URL", "✓ copiada"));
+      });
+
+      shareBtn.addEventListener("click", () => {
+        const shareUrl = "https://enrique179.github.io/hypr-music-player/";
+        const shareData = {
+          title: "HYpr Music Full — Reproductor Android",
+          text: "Reproductor local de música para Android estilo Hyprland con motor Rust, Audio 3D binaural, visualizadores y mascota flotante:",
+          url: shareUrl
+        };
+        if (navigator.share) {
+          navigator.share(shareData).catch(() => {});
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(shareUrl).then(() => flashCopied(shareBtn, "↗ compartir", "✓ enlace copiado"));
+        }
+      });
 
       // 4. Resaltar sección activa en la barra superior
       const wsLinks = Array.from(document.querySelectorAll(".ws-chip"));
@@ -1462,16 +1671,30 @@
         wsLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${cur.id}`));
       }, { passive: true });
 
-      // 5. Revelado suave de paneles + dock móvil cuando el CTA principal sale de vista
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(en => { if (en.isIntersecting) en.target.classList.add("visible"); });
-      }, { threshold: 0.08 });
-      document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+      // 5. Revelado progresivo (solo para paneles fuera de pantalla) + dock móvil
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(en => {
+            if (en.isIntersecting) {
+              en.target.classList.add("visible");
+              io.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll(".reveal").forEach(el => {
+          if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
+            el.classList.add("reveal-pending");
+            io.observe(el);
+          }
+        });
+      }
 
-      const dockIo = new IntersectionObserver(entries => {
-        entries.forEach(en => mobileDock.classList.toggle("show", !en.isIntersecting));
-      }, { threshold: 0 });
-      dockIo.observe(dlBtn);
+      if ("IntersectionObserver" in window) {
+        const dockIo = new IntersectionObserver(entries => {
+          entries.forEach(en => mobileDock.classList.toggle("show", !en.isIntersecting));
+        }, { threshold: 0 });
+        dockIo.observe(dlBtn);
+      }
 
       // Navegación del carrusel con flechas en escritorio
       document.addEventListener("keydown", e => {

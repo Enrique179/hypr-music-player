@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <!-- Optional verification: paste google-site-verification / msvalidate.01 when registering in Search Console & Bing -->
+  <title>HYpr Music Full — Offline Android Music Player (Rust Engine, 3D Audio &amp; Floating Pet)</title>
+  <meta name="description" content="Free offline Android music player with a Hyprland UI and native 32-bit Rust DSP engine: FLAC/Opus/MP3, real-time 3D binaural audio, 11 beat-synced visualizers, offline moods, YouTube downloads, and a floating chibi pet. Download the APK.">
+  <meta name="theme-color" content="#07060C">
+  <link rel="canonical" href="https://enrique179.github.io/hypr-music-player/en/">
+  <link rel="alternate" hreflang="es" href="https://enrique179.github.io/hypr-music-player/">
+  <link rel="alternate" hreflang="en" href="https://enrique179.github.io/hypr-music-player/en/">
+  <link rel="alternate" hreflang="x-default" href="https://enrique179.github.io/hypr-music-player/en/">
+  <meta property="og:site_name" content="HYpr Music Player">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:url" content="https://enrique179.github.io/hypr-music-player/en/">
+  <meta property="og:title" content="HYpr Music Full — Offline Android Music Player">
+  <meta property="og:description" content="Native 32-bit Rust audio engine, 11 live beat visualizers, real-time 3D binaural audio, YouTube downloads &amp; interactive floating chibi pet. Free Android APK.">
+  <meta property="og:image" content="https://enrique179.github.io/hypr-music-player/og-cover.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="HYpr Music Full: Hyprland-styled offline Android music player with beat visualizers, 3D binaural audio, and chibi pet">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HYpr Music Full — Offline Android Music Player">
+  <meta name="twitter:description" content="Rust 32-bit audio engine, FLAC/Opus/MP3, 11 beat visualizers, 3D binaural audio, YouTube downloads &amp; interactive floating chibi pet. Free Android APK.">
+  <meta name="twitter:image" content="https://enrique179.github.io/hypr-music-player/og-cover.jpg">
+  <meta name="twitter:image:alt" content="HYpr Music Full for Android">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232E1065'/%3E%3Cstop offset='.6' stop-color='%230D0B16'/%3E%3Cstop offset='1' stop-color='%2307060C'/%3E%3C/linearGradient%3E%3ClinearGradient id='fg' x1='.28' y1='.24' x2='.72' y2='.76'%3E%3Cstop offset='0' stop-color='%23E9E4FF'/%3E%3Cstop offset='.55' stop-color='%23B794F6'/%3E%3Cstop offset='1' stop-color='%23E879F9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='108' height='108' rx='24' fill='url(%23bg)'/%3E%3Cpath fill='%235B21B6' d='M57.2,28.4h18.4v4.6H57.2zM57.2,33h23v4.6h-23zM57.2,37.6h4.6v4.6h-4.6zM71,37.6h13.8v4.6H71zM57.2,42.2h4.6v4.6h-4.6zM75.6,42.2h9.2v4.6h-9.2zM57.2,46.8h4.6v4.6h-4.6zM80.2,46.8h4.6v4.6h-4.6zM57.2,51.4h4.6v4.6h-4.6zM57.2,56h4.6v4.6h-4.6zM38.8,60.6h13.8v4.6H38.8zM57.2,60.6h4.6v4.6h-4.6zM34.2,65.2h27.6v4.6H34.2zM34.2,69.8h27.6v4.6H34.2zM34.2,74.4h23v4.6h-23zM38.8,79h13.8v4.6H38.8z'/%3E%3Cpath fill='url(%23fg)' d='M55.2,26.4h18.4V31H55.2zM55.2,31h23v4.6h-23zM55.2,35.6h4.6v4.6h-4.6zM69,35.6h13.8v4.6H69zM55.2,40.2h4.6v4.6h-4.6zM73.6,40.2h9.2v4.6h-9.2zM55.2,44.8h4.6v4.6h-4.6zM78.2,44.8h4.6v4.6h-4.6zM55.2,49.4h4.6V54h-4.6zM55.2,54h4.6v4.6h-4.6zM36.8,58.6h13.8v4.6H36.8zM55.2,58.6h4.6v4.6h-4.6zM32.2,63.2h27.6v4.6H32.2zM32.2,67.8h27.6v4.6H32.2zM32.2,72.4h23V77h-23zM36.8,77h13.8v4.6H36.8z'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="512x512" href="../img/icon_512x512.png">
+  <link rel="apple-touch-icon" href="../img/icon_512x512.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "HYpr Music Player",
+        "url": "https://enrique179.github.io/hypr-music-player/en/",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "HYpr Music Full",
+        "alternateName": ["HYpr Music Player", "HYpr Music"],
+        "operatingSystem": "Android 8.0+",
+        "applicationCategory": "MultimediaApplication",
+        "softwareVersion": "1.0.0",
+        "fileSize": "16.1MB",
+        "inLanguage": ["en", "es"],
+        "url": "https://enrique179.github.io/hypr-music-player/en/",
+        "downloadUrl": "https://github.com/Enrique179/hypr-music-player/releases/latest/download/HYprMusicFull-v1.0.0.apk",
+        "image": "https://enrique179.github.io/hypr-music-player/og-cover.jpg",
+        "screenshot": [
+          "https://enrique179.github.io/hypr-music-player/img/play.jpg",
+          "https://enrique179.github.io/hypr-music-player/img/lib.jpg",
+          "https://enrique179.github.io/hypr-music-player/img/mood.jpg",
+          "https://enrique179.github.io/hypr-music-player/img/pet.jpg",
+          "https://enrique179.github.io/hypr-music-player/img/spatial.jpg"
+        ],
+        "featureList": [
+          "Native 32-bit Rust audio engine (FLAC, MP3, Opus, WAV, M4A/AAC, ALAC, OGG, AIFF, MKV)",
+          "Sinc resampling, gapless playback, 10-band EQ, clarity DSP, lookahead limiter & EBU R128 loudness leveling",
+          "Real-time 3D binaural audio with DSP 4-stem split (vocals, drums, bass, and other)",
+          "11 live beat-synced visualizers inside the app and lock-screen notification",
+          "Offline Mood Mode with 6 combinable auto-analyzed moods",
+          "Direct YouTube audio downloads preserving original Opus/AAC quality without re-encoding",
+          "Interactive chibi pet that dances and floats over other apps, with Parts Creator, Photo-to-Chibi, background cutout, and PetScript"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "Enrique179",
+          "url": "https://github.com/Enrique179"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "description": "Free offline Android music player with a Hyprland aesthetic, native 32-bit Rust DSP engine, 11 beat-synced visualizers, real-time 3D binaural audio, offline mood mode, YouTube downloads, and an interactive floating chibi mascot."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does HYpr Music Full work 100% offline with no accounts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Your local library, Rust audio engine, 10-band EQ, 3D binaural audio, 11 visualizers, 6 offline moods, and interactive pet all run 100% offline with zero accounts or backend servers. Network access is only used if you download from YouTube, fetch optional metadata/covers, or watch optional ads."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Android show “Install unknown apps”? Is the APK safe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Android shows that standard prompt for any APK installed outside Google Play Store. The official APK comes straight from GitHub Releases, is cryptographically signed, and you can verify its official SHA-256 checksum on this page before installing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which audio formats are supported and what does the Rust engine do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It decodes MP3, FLAC, WAV, M4A/AAC, ALAC, OGG, Opus, AIFF, and MKV/WebM via a native 32-bit float Rust engine (Symphonia + libopus + Oboe), featuring sinc resampling, gapless playback, 10-band EQ, Mid/Side clarity DSP, optional EBU R128 loudness leveling, and a lookahead peak limiter."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need headphones for 3D binaural audio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, 6:3d is designed for wired or Bluetooth headphones. It splits tracks in real time into 4 DSP stems —vocals, drums, bass, and other— without heavy AI models, and applies interaural delay, head shadow, and 360° room reverb as you drag each orb."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it really free? How do coins and the ad-free pass work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is 100% free with zero real-money purchases. It has a discreet bottom banner and virtual coins earned by opening the app daily, listening to tracks, or watching optional rewarded videos. Spend coins to create custom pets, unlock extra gallery slots, or redeem a 12h ad-free pass for 150 coins (stackable up to 48h)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I update HYpr Music Full without losing my pets or coins?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Simply install the new APK over your existing version from this site, or add https://github.com/Enrique179/hypr-music-player to Obtainium for automatic update alerts. Your library, listening stats, custom pets, and coins stay intact."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #07060C;
+      --panel: #0D0B16;
+      --panel-alt: #141024;
+      --surface: #1B1630;
+      --border-idle: #2B2447;
+      --border-soft: #1E1933;
+      --text: #EEEAFF;
+      --muted: #9A91BD;
+      --violet: #C2A3FF;
+      --violet-strong: #8B5CF6;
+      --violet-deep: #5B21B6;
+      --pink: #E879F9;
+      --mint: #5EEAD4;
+      --amber: #FBBF77;
+      --mono: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius: 13px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Subtle Hyprland ambient backdrop */
+    .bg-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(680px 420px at 50% -6%, rgba(139, 92, 246, 0.22), transparent 68%),
+        radial-gradient(520px 360px at 88% 35%, rgba(232, 121, 249, 0.11), transparent 70%),
+        radial-gradient(480px 360px at 12% 78%, rgba(94, 234, 212, 0.08), transparent 72%);
+      animation: ambientBreath 9s ease-in-out infinite alternate;
+    }
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(194, 163, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(194, 163, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at 50% 20%, black 20%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 20%, black 20%, transparent 78%);
+    }
+    @keyframes ambientBreath {
+      0% { opacity: 0.82; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.03); }
+    }
+
+    /* Symmetric mobile-first container */
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 12px 54px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    /* Sticky Waybar-style header */
+    .waybar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      width: 100%;
+      min-width: 0;
+      background: rgba(13, 11, 22, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border-idle);
+      border-radius: var(--radius);
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .ws-list {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      flex: 1;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .ws-list::-webkit-scrollbar { display: none; }
+
+    .ws-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--muted);
+      background: rgba(27, 22, 48, 0.65);
+      padding: 5px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.18s, color 0.18s;
+    }
+    .ws-chip:hover { color: var(--text); background: var(--surface); }
+    .ws-chip.active {
+      background: linear-gradient(135deg, #D6BCFF, var(--violet-strong), var(--pink));
+      color: var(--bg);
+      font-weight: 700;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--violet);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 0 4px;
+    }
+    .lang-btn {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-idle);
+      border-radius: 7px;
+      padding: 4px 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 0.16s, color 0.16s;
+    }
+    .lang-btn:hover { border-color: var(--violet); color: var(--violet); }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 8px var(--pink);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.82); }
+    }
+
+    /* Non-intrusive language banner (SEO-safe, no forced redirect) */
+    .lang-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(27, 22, 48, 0.85);
+      border: 1px solid rgba(194, 163, 255, 0.35);
+      border-radius: 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .lang-banner.show { display: flex; }
+    .lang-banner a {
+      color: var(--mint);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .lang-banner a:hover { text-decoration: underline; }
+    .lang-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 0 4px;
+      line-height: 1;
+    }
+    .lang-close:hover { color: var(--text); }
+
+    /* Symmetric panels (visible by default without JS) */
+    .panel {
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      background: rgba(13, 11, 22, 0.92);
+      border: 1.5px solid var(--border-idle);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.40);
+      scroll-margin-top: 66px;
+    }
+    .panel.focused {
+      border-color: transparent;
+      background:
+        linear-gradient(rgba(13, 11, 22, 0.95), rgba(13, 11, 22, 0.95)) padding-box,
+        linear-gradient(135deg, #D6BCFF, var(--violet-strong), var(--pink)) border-box;
+      box-shadow: 0 0 26px rgba(139, 92, 246, 0.20), 0 14px 36px rgba(0, 0, 0, 0.50);
+    }
+
+    .panel-title {
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--violet);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .panel-title::before {
+      content: "";
+      width: 3px;
+      height: 14px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--violet), var(--pink));
+      flex-shrink: 0;
+    }
+
+    /* Progressive reveal */
+    .reveal-pending {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .reveal-pending.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* HERO mobile-first */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero-copy { min-width: 0; }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .app-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 15px;
+      flex-shrink: 0;
+      box-shadow: 0 0 22px rgba(139, 92, 246, 0.42), 0 8px 18px rgba(0, 0, 0, 0.5);
+      border: 1.5px solid rgba(194, 163, 255, 0.42);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--mint);
+      background: rgba(94, 234, 212, 0.10);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      border-radius: 999px;
+      padding: 2px 9px;
+      margin-bottom: 5px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: clamp(24px, 6.2vw, 36px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #FFFFFF 0%, #D6BCFF 55%, #E879F9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      margin: 4px 0 0;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--violet);
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 10px 0 16px;
+    }
+    .lead strong { color: var(--text); font-weight: 600; }
+
+    .cta-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 46px;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: transform 0.14s, box-shadow 0.2s, border-color 0.2s;
+      border: 1.5px solid var(--border-idle);
+      color: var(--text);
+      background: rgba(27, 22, 48, 0.85);
+      text-align: center;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--violet); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--violet-strong), #A855F7 55%, var(--pink));
+      color: #090612;
+      border: none;
+      min-height: 50px;
+      padding: 14px 18px;
+      font-size: 14px;
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.42), 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-itch { border-color: rgba(250, 92, 92, 0.55); }
+    .btn-itch:hover { border-color: #FA5C5C; box-shadow: 0 0 16px rgba(250, 92, 92, 0.28); }
+
+    .btn-share {
+      min-height: 42px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--violet);
+      border-color: rgba(194, 163, 255, 0.32);
+    }
+
+    /* Desktop-only QR card (PC → Android bridge) */
+    .qr-card {
+      display: none;
+      align-items: center;
+      gap: 14px;
+      margin-top: 14px;
+      padding: 11px 13px;
+      background: linear-gradient(135deg, rgba(27, 22, 48, 0.82), rgba(20, 16, 36, 0.92));
+      border: 1px solid rgba(194, 163, 255, 0.32);
+      border-radius: 11px;
+    }
+    .qr-svg {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      border-radius: 7px;
+      box-shadow: 0 0 16px rgba(139, 92, 246, 0.25);
+    }
+    .qr-copy { min-width: 0; }
+    .qr-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mint);
+      margin-bottom: 3px;
+    }
+    .qr-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    /* Mobile sticky dock on scroll */
+    .mobile-dock {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px 8px 13px;
+      background: rgba(13, 11, 22, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(194, 163, 255, 0.45);
+      border-radius: 13px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 22px rgba(139, 92, 246, 0.22);
+      transform: translateY(130%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.26s ease, opacity 0.26s ease;
+    }
+    .mobile-dock.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .dock-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      font-family: var(--mono);
+    }
+    .dock-info strong {
+      font-size: 12px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dock-info span {
+      font-size: 10px;
+      color: var(--mint);
+    }
+    .dock-btn {
+      width: auto;
+      min-height: 38px;
+      padding: 8px 14px;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .dl-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .meta-box {
+      background: var(--panel-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 7px 6px;
+      text-align: center;
+      min-width: 0;
+    }
+    .meta-box .mk {
+      display: block;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+    .meta-box .mv {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--violet);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .tags-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text);
+      background: var(--panel-alt);
+      border: 1px solid var(--border-idle);
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: center;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pill.v { border-color: rgba(194, 163, 255, 0.42); color: var(--violet); }
+    .pill.p { border-color: rgba(232, 121, 249, 0.42); color: var(--pink); }
+    .pill.m { border-color: rgba(94, 234, 212, 0.42); color: var(--mint); }
+
+    /* Real app screenshot showcase */
+    .showcase {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .shot-tabs {
+      width: 100%;
+      max-width: 310px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border-idle);
+      border-radius: 10px;
+      padding: 4px;
+    }
+    .shot-tab {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 2px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .shot-tab.active {
+      background: linear-gradient(135deg, #D6BCFF, var(--violet-strong), var(--pink));
+      color: var(--bg);
+      font-weight: 700;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 276px;
+      aspect-ratio: 9 / 20;
+      background: #06050B;
+      border-radius: 28px;
+      padding: 8px;
+      border: 2px solid #382E61;
+      box-shadow:
+        0 0 0 1px rgba(194, 163, 255, 0.16),
+        0 0 38px rgba(139, 92, 246, 0.24),
+        0 20px 44px rgba(0, 0, 0, 0.65);
+      touch-action: pan-y;
+    }
+    .phone-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 21px;
+      overflow: hidden;
+      background: #07060C;
+    }
+    .shot-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.02);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .shot-img.active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 2;
+    }
+
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(194, 163, 255, 0.4);
+      background: rgba(13, 11, 22, 0.82);
+      color: var(--violet);
+      font-family: var(--mono);
+      font-size: 14px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .nav-arrow.prev { left: 6px; }
+    .nav-arrow.next { right: 6px; }
+
+    .shot-caption {
+      width: 100%;
+      max-width: 310px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 8px 11px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .shot-caption strong { color: var(--violet); }
+
+    /* Feature cards with micro-animations */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .card {
+      min-width: 0;
+      background: rgba(20, 16, 36, 0.86);
+      border: 1px solid var(--border-idle);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-kicker {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--mint);
+    }
+    .card h3 {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .mini-eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .mini-eq i {
+      display: block;
+      width: 3px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--pink), var(--violet-strong));
+      animation: eqBounce 1.1s ease-in-out infinite alternate;
+    }
+    .mini-eq i:nth-child(1) { height: 7px; animation-delay: 0s; }
+    .mini-eq i:nth-child(2) { height: 15px; animation-delay: 0.18s; }
+    .mini-eq i:nth-child(3) { height: 11px; animation-delay: 0.34s; }
+    .mini-eq i:nth-child(4) { height: 17px; animation-delay: 0.12s; }
+    .mini-eq i:nth-child(5) { height: 9px; animation-delay: 0.28s; }
+    @keyframes eqBounce {
+      0% { transform: scaleY(0.35); transform-origin: bottom; }
+      100% { transform: scaleY(1); transform-origin: bottom; }
+    }
+
+    .mini-radar {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px dashed rgba(194, 163, 255, 0.45);
+      flex-shrink: 0;
+      animation: radarSpin 7s linear infinite;
+    }
+    .mini-radar::before, .mini-radar::after {
+      content: "";
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
+    .mini-radar::before { top: -2.5px; left: 50%; transform: translateX(-50%); background: var(--pink); box-shadow: 0 0 6px var(--pink); }
+    .mini-radar::after { bottom: -2.5px; left: 50%; transform: translateX(-50%); background: var(--mint); box-shadow: 0 0 6px var(--mint); }
+    @keyframes radarSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .mood-dots {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .mood-dots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: block;
+      animation: moodWave 2.4s ease-in-out infinite;
+    }
+    .mood-dots i:nth-child(1) { background: #7C8CF8; animation-delay: 0s; }
+    .mood-dots i:nth-child(2) { background: #F472B6; animation-delay: 0.3s; }
+    .mood-dots i:nth-child(3) { background: #5EEAD4; animation-delay: 0.6s; }
+    .mood-dots i:nth-child(4) { background: #FBBF77; animation-delay: 0.9s; }
+    @keyframes moodWave {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    .dl-bar-mini {
+      width: 34px;
+      height: 6px;
+      border-radius: 4px;
+      background: var(--surface);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .dl-bar-mini i {
+      display: block;
+      height: 100%;
+      width: 45%;
+      background: linear-gradient(90deg, var(--violet-strong), var(--mint));
+      animation: dlSlide 1.8s ease-in-out infinite;
+    }
+    @keyframes dlSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(240%); }
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .pet-modes {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .mode-item {
+      width: 100%;
+      min-width: 0;
+      background: var(--panel-alt);
+      border: 1px solid var(--border-idle);
+      border-radius: 9px;
+      padding: 11px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .mode-text { min-width: 0; flex: 1; }
+    .mode-item strong {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--violet);
+      display: block;
+    }
+    .mode-item span {
+      font-size: 12px;
+      color: var(--muted);
+      display: block;
+    }
+    .cost-chip {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--pink);
+      background: rgba(232, 121, 249, 0.12);
+      border: 1px solid rgba(232, 121, 249, 0.35);
+      padding: 4px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cost-chip.free {
+      color: var(--mint);
+      background: rgba(94, 234, 212, 0.10);
+      border-color: rgba(94, 234, 212, 0.35);
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .info-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(43, 36, 71, 0.55);
+      font-family: var(--mono);
+      min-width: 0;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row .k { font-size: 10.5px; color: var(--muted); }
+    .info-row .v { font-size: 12px; color: var(--text); overflow-wrap: anywhere; }
+
+    .dsp-flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .dsp-node {
+      background: var(--panel-alt);
+      border: 1px solid var(--border-idle);
+      border-radius: 8px;
+      padding: 7px 4px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: var(--violet);
+      position: relative;
+      animation: nodeGlow 3.2s ease-in-out infinite;
+    }
+    .dsp-node:nth-child(2) { animation-delay: 0.8s; }
+    .dsp-node:nth-child(3) { animation-delay: 1.6s; }
+    .dsp-node:nth-child(4) { animation-delay: 2.4s; }
+    @keyframes nodeGlow {
+      0%, 70%, 100% { border-color: var(--border-idle); color: var(--muted); }
+      30% { border-color: var(--violet); color: var(--text); box-shadow: 0 0 12px rgba(139, 92, 246, 0.25); }
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .step {
+      min-width: 0;
+      background: var(--panel-alt);
+      border: 1px solid var(--border-idle);
+      border-radius: 10px;
+      padding: 13px;
+    }
+    .step-num {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--bg);
+      background: linear-gradient(135deg, var(--violet), var(--pink));
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+    .step h3 {
+      margin: 0 0 5px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--text);
+    }
+    .step p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .hash-box {
+      width: 100%;
+      min-width: 0;
+      background: #090711;
+      border: 1px solid var(--border-idle);
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .hash-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .hash-val {
+      color: var(--mint);
+      overflow-wrap: anywhere;
+      word-break: break-all;
+      font-size: 10.5px;
+    }
+    .copy-btn {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--violet);
+      background: var(--surface);
+      border: 1px solid var(--border-idle);
+      border-radius: 7px;
+      padding: 5px 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .copy-btn:hover { border-color: var(--violet); }
+    .obtainium-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .obtainium-row code { color: var(--text); overflow-wrap: anywhere; }
+
+    /* Frequently Asked Questions */
+    .faq-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    .faq-item {
+      background: var(--panel-alt);
+      border: 1px solid var(--border-idle);
+      border-radius: 10px;
+      padding: 0 13px;
+      transition: border-color 0.18s;
+    }
+    .faq-item[open] {
+      border-color: rgba(194, 163, 255, 0.45);
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      user-select: none;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-family: var(--mono);
+      font-size: 15px;
+      color: var(--violet);
+      flex-shrink: 0;
+      transition: transform 0.18s;
+    }
+    .faq-item[open] summary::after {
+      content: "−";
+      color: var(--pink);
+    }
+    .faq-body {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 9px;
+    }
+    .faq-body strong { color: var(--text); }
+    .faq-body code { color: var(--mint); font-family: var(--mono); font-size: 11.5px; }
+
+    footer {
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: 12px 4px 0;
+      border-top: 1px solid var(--border-soft);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--violet); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 16px;
+    }
+
+    @media (min-width: 680px) {
+      .shell { padding: 16px 20px 64px; gap: 16px; }
+      .main-stack { gap: 16px; }
+      .panel { padding: 24px; }
+      .cta-row { display: flex; flex-wrap: wrap; justify-content: flex-start; }
+      .btn { width: auto; }
+      .tags-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .faq-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
+      .info-row { grid-template-columns: 124px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+      .info-row .k { font-size: 11.5px; }
+      footer { flex-direction: row; justify-content: space-between; text-align: left; }
+    }
+
+    @media (min-width: 900px) {
+      .shell { max-width: 1080px; }
+      .hero { grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); gap: 32px; }
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .split { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .phone-frame { max-width: 296px; }
+      .qr-card { display: flex; }
+      .mobile-dock { display: none !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal-pending { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="shell">
+    <!-- Sticky Waybar-style header -->
+    <nav class="waybar" aria-label="Main navigation">
+      <div class="ws-list">
+        <a class="ws-chip active" href="#home">1:home</a>
+        <a class="ws-chip" href="#features">2:features</a>
+        <a class="ws-chip" href="#pet">3:pet</a>
+        <a class="ws-chip" href="#audio">4:audio</a>
+        <a class="ws-chip" href="#install">5:install</a>
+        <a class="ws-chip" href="#faq">6:faq</a>
+      </div>
+      <a class="lang-btn" id="lang-btn" href="../" hreflang="es" lang="es" aria-label="Cambiar a la versión en español">ES</a>
+      <div class="status-pill"><span class="dot"></span><span id="bar-ver">v1.0.0</span></div>
+    </nav>
+
+    <!-- Non-intrusive suggestion for Spanish browser visitors -->
+    <div class="lang-banner" id="lang-banner" role="region" aria-label="Sugerencia de idioma">
+      <span>¿Prefieres español? <a href="../" hreflang="es" lang="es" id="lang-banner-link">Ver página en español →</a></span>
+      <button class="lang-close" id="lang-close" type="button" aria-label="Cerrar aviso de idioma">×</button>
+    </div>
+
+    <main class="main-stack">
+      <!-- Hero with REAL app screenshots -->
+      <section class="panel focused hero" id="home">
+        <div class="hero-copy">
+          <div class="brand-row">
+            <svg class="app-icon" viewBox="0 0 108 108" role="img" aria-label="HYpr Music Full app icon">
+              <defs>
+                <linearGradient id="icon-bg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#2E1065"/>
+                  <stop offset="0.6" stop-color="#0D0B16"/>
+                  <stop offset="1" stop-color="#07060C"/>
+                </linearGradient>
+                <linearGradient id="icon-fg" x1="30" y1="26" x2="78" y2="82" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#E9E4FF"/>
+                  <stop offset="0.55" stop-color="#B794F6"/>
+                  <stop offset="1" stop-color="#E879F9"/>
+                </linearGradient>
+              </defs>
+              <rect width="108" height="108" rx="22" fill="url(#icon-bg)"/>
+              <path fill="#5B21B6" d="M57.20,28.40h18.40v4.60h-18.40zM57.20,33.00h23.00v4.60h-23.00zM57.20,37.60h4.60v4.60h-4.60zM71.00,37.60h13.80v4.60h-13.80zM57.20,42.20h4.60v4.60h-4.60zM75.60,42.20h9.20v4.60h-9.20zM57.20,46.80h4.60v4.60h-4.60zM80.20,46.80h4.60v4.60h-4.60zM57.20,51.40h4.60v4.60h-4.60zM57.20,56.00h4.60v4.60h-4.60zM38.80,60.60h13.80v4.60h-13.80zM57.20,60.60h4.60v4.60h-4.60zM34.20,65.20h27.60v4.60h-27.60zM34.20,69.80h27.60v4.60h-27.60zM34.20,74.40h23.00v4.60h-23.00zM38.80,79.00h13.80v4.60h-13.80z"/>
+              <path fill="url(#icon-fg)" d="M55.20,26.40h18.40v4.60h-18.40zM55.20,31.00h23.00v4.60h-23.00zM55.20,35.60h4.60v4.60h-4.60zM69.00,35.60h13.80v4.60h-13.80zM55.20,40.20h4.60v4.60h-4.60zM73.60,40.20h9.20v4.60h-9.20zM55.20,44.80h4.60v4.60h-4.60zM78.20,44.80h4.60v4.60h-4.60zM55.20,49.40h4.60v4.60h-4.60zM55.20,54.00h4.60v4.60h-4.60zM36.80,58.60h13.80v4.60h-13.80zM55.20,58.60h4.60v4.60h-4.60zM32.20,63.20h27.60v4.60h-27.60zM32.20,67.80h27.60v4.60h-27.60zM32.20,72.40h23.00v4.60h-23.00zM36.80,77.00h13.80v4.60h-13.80z"/>
+            </svg>
+            <div>
+              <div class="badge">● Android 8.0+ · Free · No accounts · EN / ES</div>
+              <h1>HYpr Music Full</h1>
+              <p class="hero-sub">Offline Android Music Player · Native Rust DSP + Hyprland UI</p>
+            </div>
+          </div>
+
+          <p class="lead">
+            Local offline music player for Android with a <strong>Hyprland</strong> aesthetic and a native <strong>Rust</strong> audio engine for FLAC, Opus, and MP3.
+            Includes <strong>11 beat-synced visualizers</strong>, offline mood mode, <strong>3D binaural audio</strong>,
+            <strong>direct YouTube downloads</strong>, and a <strong>chibi mascot</strong> that dances to your songs and floats over other apps.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" id="dl-btn" href="https://github.com/Enrique179/hypr-music-player/releases/latest/download/HYprMusicFull-v1.0.0.apk">
+              ⬇ Download APK · v1.0.0
+            </a>
+            <a class="btn btn-itch" href="https://enrique179.itch.io/hypr-music-player" target="_blank" rel="noopener noreferrer">
+              ♥ itch.io · download or donate
+            </a>
+            <button class="btn btn-share" id="share-btn" type="button" aria-label="Share this page">
+              ↗ share
+            </button>
+          </div>
+
+          <div class="dl-meta">
+            <div class="meta-box"><span class="mk">version</span><span class="mv" id="dl-ver">v1.0.0</span></div>
+            <div class="meta-box"><span class="mk">size</span><span class="mv" id="dl-size">16.10 MB</span></div>
+            <div class="meta-box"><span class="mk">android</span><span class="mv">8.0+ · 64-bit</span></div>
+          </div>
+
+          <div class="tags-grid">
+            <span class="pill v">32-bit Rust engine</span>
+            <span class="pill p">YouTube in 5:dl</span>
+            <span class="pill m">pet + code editor</span>
+            <span class="pill">3D binaural audio</span>
+            <span class="pill">10-band EQ</span>
+            <span class="pill">english + español</span>
+          </div>
+
+          <!-- Quick PC → Android bridge (desktop only) -->
+          <div class="qr-card" aria-label="QR code to open on Android">
+            <svg class="qr-svg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code to open HYpr Music Full on Android"><rect width="33" height="33" rx="2" fill="#FFFFFF"/><path fill="#0D0B16" d="M2,2h7v1h-7zM11,2h2v1h-2zM14,2h1v1h-1zM17,2h1v1h-1zM19,2h3v1h-3zM24,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM12,3h3v1h-3zM17,3h3v1h-3zM21,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM10,4h4v1h-4zM20,4h1v1h-1zM24,4h1v1h-1zM26,4h3v1h-3zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM11,5h2v1h-2zM16,5h3v1h-3zM20,5h3v1h-3zM24,5h1v1h-1zM26,5h3v1h-3zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM12,6h6v1h-6zM21,6h1v1h-1zM24,6h1v1h-1zM26,6h3v1h-3zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM11,7h1v1h-1zM13,7h1v1h-1zM15,7h1v1h-1zM17,7h6v1h-6zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h7v1h-7zM10,9h3v1h-3zM14,9h8v1h-8zM2,10h3v1h-3zM6,10h5v1h-5zM12,10h4v1h-4zM17,10h3v1h-3zM21,10h4v1h-4zM28,10h1v1h-1zM2,11h3v1h-3zM7,11h1v1h-1zM10,11h1v1h-1zM12,11h1v1h-1zM14,11h2v1h-2zM18,11h2v1h-2zM22,11h1v1h-1zM24,11h1v1h-1zM27,11h1v1h-1zM30,11h1v1h-1zM5,12h1v1h-1zM7,12h2v1h-2zM11,12h1v1h-1zM15,12h2v1h-2zM19,12h2v1h-2zM24,12h3v1h-3zM28,12h3v1h-3zM3,13h1v1h-1zM5,13h1v1h-1zM7,13h1v1h-1zM9,13h2v1h-2zM13,13h7v1h-7zM22,13h1v1h-1zM25,13h2v1h-2zM29,13h1v1h-1zM2,14h2v1h-2zM7,14h2v1h-2zM10,14h1v1h-1zM14,14h7v1h-7zM22,14h3v1h-3zM27,14h1v1h-1zM29,14h2v1h-2zM3,15h2v1h-2zM7,15h1v1h-1zM9,15h2v1h-2zM14,15h1v1h-1zM22,15h1v1h-1zM24,15h1v1h-1zM27,15h1v1h-1zM30,15h1v1h-1zM5,16h6v1h-6zM12,16h1v1h-1zM18,16h2v1h-2zM22,16h3v1h-3zM27,16h1v1h-1zM29,16h2v1h-2zM3,17h1v1h-1zM5,17h2v1h-2zM9,17h3v1h-3zM14,17h3v1h-3zM19,17h1v1h-1zM22,17h1v1h-1zM25,17h1v1h-1zM27,17h1v1h-1zM29,17h1v1h-1zM2,18h1v1h-1zM4,18h5v1h-5zM10,18h1v1h-1zM12,18h4v1h-4zM19,18h1v1h-1zM21,18h5v1h-5zM27,18h1v1h-1zM29,18h2v1h-2zM3,19h1v1h-1zM5,19h2v1h-2zM9,19h2v1h-2zM15,19h2v1h-2zM18,19h1v1h-1zM23,19h2v1h-2zM27,19h2v1h-2zM30,19h1v1h-1zM2,20h1v1h-1zM7,20h3v1h-3zM11,20h2v1h-2zM14,20h1v1h-1zM16,20h1v1h-1zM18,20h1v1h-1zM20,20h1v1h-1zM23,20h2v1h-2zM29,20h2v1h-2zM3,21h1v1h-1zM5,21h1v1h-1zM7,21h1v1h-1zM15,21h1v1h-1zM17,21h1v1h-1zM19,21h3v1h-3zM26,21h2v1h-2zM29,21h1v1h-1zM2,22h3v1h-3zM6,22h1v1h-1zM8,22h2v1h-2zM15,22h1v1h-1zM19,22h1v1h-1zM21,22h6v1h-6zM10,23h1v1h-1zM12,23h1v1h-1zM14,23h1v1h-1zM18,23h1v1h-1zM22,23h1v1h-1zM26,23h1v1h-1zM28,23h3v1h-3zM2,24h7v1h-7zM10,24h1v1h-1zM12,24h1v1h-1zM19,24h1v1h-1zM21,24h2v1h-2zM24,24h1v1h-1zM26,24h2v1h-2zM29,24h2v1h-2zM2,25h1v1h-1zM8,25h1v1h-1zM10,25h1v1h-1zM12,25h4v1h-4zM17,25h1v1h-1zM19,25h4v1h-4zM26,25h2v1h-2zM29,25h2v1h-2zM2,26h1v1h-1zM4,26h3v1h-3zM8,26h1v1h-1zM10,26h3v1h-3zM14,26h2v1h-2zM17,26h1v1h-1zM19,26h2v1h-2zM22,26h5v1h-5zM30,26h1v1h-1zM2,27h1v1h-1zM4,27h3v1h-3zM8,27h1v1h-1zM11,27h2v1h-2zM14,27h2v1h-2zM18,27h1v1h-1zM22,27h2v1h-2zM25,27h2v1h-2zM28,27h1v1h-1zM30,27h1v1h-1zM2,28h1v1h-1zM4,28h3v1h-3zM8,28h1v1h-1zM10,28h3v1h-3zM16,28h1v1h-1zM18,28h2v1h-2zM21,28h3v1h-3zM25,28h3v1h-3zM30,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM10,29h2v1h-2zM13,29h1v1h-1zM15,29h3v1h-3zM19,29h2v1h-2zM22,29h2v1h-2zM29,29h1v1h-1zM2,30h7v1h-7zM10,30h1v1h-1zM12,30h2v1h-2zM15,30h1v1h-1zM17,30h3v1h-3zM22,30h5v1h-5zM29,30h2v1h-2z"/></svg>
+            <div class="qr-copy">
+              <div class="qr-title">▸ On desktop? Open on your Android</div>
+              <p class="qr-desc">Scan this QR with your phone camera to open this page and download the APK in one tap.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive REAL screenshot carousel -->
+        <div class="showcase">
+          <div class="shot-tabs" role="tablist" aria-label="Real HYpr Music Full screenshots">
+            <button class="shot-tab active" data-i="0" type="button" role="tab" aria-selected="true">2:play</button>
+            <button class="shot-tab" data-i="1" type="button" role="tab" aria-selected="false">1:lib</button>
+            <button class="shot-tab" data-i="2" type="button" role="tab" aria-selected="false">3:mood</button>
+            <button class="shot-tab" data-i="3" type="button" role="tab" aria-selected="false">4:pet</button>
+            <button class="shot-tab" data-i="4" type="button" role="tab" aria-selected="false">6:3d</button>
+          </div>
+
+          <div class="phone-frame" id="phone-frame">
+            <button class="nav-arrow prev" id="shot-prev" type="button" aria-label="Previous screenshot">‹</button>
+            <div class="phone-viewport">
+              <img class="shot-img active" src="../img/play.jpg" width="540" height="1200" fetchpriority="high" decoding="async" alt="HYpr Music Full 2:play screen showing live glitch wave visualizer and dancing chibi pet" loading="eager">
+              <img class="shot-img" src="../img/lib.jpg" width="540" height="1200" decoding="async" alt="Offline music library in 1:lib with instant search and mood filters" loading="lazy">
+              <img class="shot-img" src="../img/mood.jpg" width="540" height="1200" decoding="async" alt="Offline mood mode 3:mood with 6 combinable moods and waving chibi mascot" loading="lazy">
+              <img class="shot-img" src="../img/pet.jpg" width="540" height="1200" decoding="async" alt="Pet studio 4:pet showing coins, Scarf, Beanie, Celeste, and custom pet creators" loading="lazy">
+              <img class="shot-img" src="../img/spatial.jpg" width="540" height="1200" decoding="async" alt="3D binaural audio 6:3d with 360-degree radar for vocals, drums, bass, and other stems" loading="lazy">
+            </div>
+            <button class="nav-arrow next" id="shot-next" type="button" aria-label="Next screenshot">›</button>
+          </div>
+
+          <div class="shot-caption" id="shot-caption">
+            <strong>2:play</strong> · Live beat-synced visualizer &amp; reacting mascot
+          </div>
+        </div>
+      </section>
+
+      <!-- Features with clean micro-animations -->
+      <section class="panel reveal" id="features">
+        <h2 class="panel-title">[features]</h2>
+        <div class="grid">
+          <article class="card">
+            <div class="card-top">
+              <span class="card-kicker">01 · native Rust engine</span>
+              <span class="mini-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <h3>Clean 32-bit audio</h3>
+            <p>Decodes MP3, FLAC, WAV, M4A/AAC, ALAC, OGG, Opus, AIFF, and MKV with sinc resampling, seamless <strong>gapless</strong> playback, clarity DSP, 10-band EQ, and lookahead limiter.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="card-kicker">02 · built-in 5:dl</span>
+              <span class="dl-bar-mini" aria-hidden="true"><i></i></span>
+            </div>
+            <h3>YouTube downloads</h3>
+            <p>Paste any link or use <strong>Share</strong> from YouTube. Saves the original audio stream (Opus/AAC) without re-encoding, with cover art and metadata tags.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="card-kicker">03 · 6:3d headphones</span>
+              <span class="mini-radar" aria-hidden="true"></span>
+            </div>
+            <h3>3D binaural audio</h3>
+            <p>Splits tracks into <strong>4 stems</strong> via DSP (vocals, drums, bass, and other) so you can drag each orb on a real-time 360° binaural radar.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="card-kicker">04 · offline 3:mood</span>
+              <span class="mood-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <h3>Smart mood mode</h3>
+            <p>Analyzes tempo, energy, key, and timbre offline on your phone into <strong>6 combinable moods</strong> with an auto-refilling queue.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="card-kicker">05 · interactive 4:pet</span>
+            </div>
+            <h3>Dancing &amp; floating pet</h3>
+            <p>Dances in sync with song intensity, reacts to what you listen to, and can <strong>float over other apps</strong> with quick drag-down dismiss.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="card-kicker">06 · 11 visualizers</span>
+            </div>
+            <h3>Beat-synced UI &amp; lock screen</h3>
+            <p>Pixel art, anime, and neon themes (<em>glitch wave, neon ring, synthwave, anime sakura, pixel city</em>…) animating both the app and lock-screen notification.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Pet Studio + Audio DSP -->
+      <div class="split">
+        <section class="panel reveal" id="pet">
+          <h2 class="panel-title">[4:pet · pet studio]</h2>
+          <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">
+            Start free with <strong>Scarf</strong>, <strong>Beanie</strong>, and <strong>Celeste</strong>, plus 1 gallery slot (expandable to 6 with coins earned listening to music — also redeemable for <strong>12h ad-free for 150 ◎</strong>, <strong>no real-money purchases</strong>).
+          </p>
+          <div class="pet-modes">
+            <div class="mode-item">
+              <div class="mode-text">
+                <strong>3 built-in pets</strong>
+                <span>Scarf, Beanie, and Celeste ready out of the box.</span>
+              </div>
+              <span class="cost-chip free">free</span>
+            </div>
+            <div class="mode-item">
+              <div class="mode-text">
+                <strong>Code pet (PetScript)</strong>
+                <span>Declarative mini-language with Bézier curves, 6-step tutorial, and auto animations.</span>
+              </div>
+              <span class="cost-chip">50 ◎</span>
+            </div>
+            <div class="mode-item">
+              <div class="mode-text">
+                <strong>Parts creator + Photo→Chibi</strong>
+                <span>Mix hairstyles, outfits, accessories, and colors, or extract a palette offline from a photo.</span>
+              </div>
+              <span class="cost-chip">90 ◎</span>
+            </div>
+            <div class="mode-item">
+              <div class="mode-text">
+                <strong>Custom cutout image</strong>
+                <span>Offline auto background removal + eraser/restore brush with zoom and sticker border.</span>
+              </div>
+              <span class="cost-chip">120 ◎</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel reveal" id="audio">
+          <h2 class="panel-title">[audio &amp; DSP chain]</h2>
+          <div class="dsp-flow" aria-label="Rust audio processing pipeline">
+            <div class="dsp-node">1. Rust<br>32-bit</div>
+            <div class="dsp-node">2. EQ<br>10 bands</div>
+            <div class="dsp-node">3. Clarity<br>Mid/Side</div>
+            <div class="dsp-node">4. Limiter<br>lookahead</div>
+          </div>
+          <div class="info-list">
+            <div class="info-row"><span class="k">decoding</span><span class="v">symphonia + libopus (native Rust engine)</span></div>
+            <div class="info-row"><span class="k">formats</span><span class="v">mp3 · flac · wav · m4a/aac · alac · ogg · opus · aiff · mkv</span></div>
+            <div class="info-row"><span class="k">loudness</span><span class="v">optional EBU R128: boosts quiet songs without lowering loud tracks</span></div>
+            <div class="info-row"><span class="k">resampling</span><span class="v">sinc resampler · ITU 5.1→stereo downmix · gapless</span></div>
+            <div class="info-row"><span class="k">package</span><span class="v">com.enrique179.hyprmusicplayer.full</span></div>
+            <div class="info-row"><span class="k">privacy</span><span class="v">no accounts, no servers; your local music never leaves your phone</span></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Installation & verification -->
+      <section class="panel reveal" id="install">
+        <h2 class="panel-title">[how to install on Android]</h2>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">step 1</span>
+            <h3>Download the APK</h3>
+            <p>Tap <strong>Download APK</strong> above to grab <code>HYprMusicFull-v1.0.0.apk</code> straight from GitHub Releases.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">step 2</span>
+            <h3>Allow APK installs</h3>
+            <p>Open the file in <em>Downloads</em> and allow <em>“Install unknown apps”</em> for your browser (standard Android prompt outside Play Store).</p>
+          </div>
+          <div class="step">
+            <span class="step-num">step 3</span>
+            <h3>Grant audio permission</h3>
+            <p>Open <strong>HYpr Music Full</strong>, grant local audio access, and your library and pet come alive right away.</p>
+          </div>
+        </div>
+
+        <details style="margin-top:4px;">
+          <summary style="cursor:pointer; font-family:var(--mono); font-size:11.5px; color:var(--violet); user-select:none; padding:4px 0;">
+            ▸ Integrity verification (SHA-256) &amp; Obtainium auto-updates
+          </summary>
+          <div class="hash-box" style="margin-top:8px;">
+            <div class="hash-head">
+              <span style="color:var(--muted);" id="sha-label">Official SHA-256 (v1.0.0)</span>
+              <button class="copy-btn" id="copy-sha" type="button">copy</button>
+            </div>
+            <div class="hash-val" id="sha-val">3661954d28d531c98641aad8ba63b6c3c68fd39ce4f983af0694fb3233b9331a</div>
+          </div>
+          <div class="obtainium-row">
+            <span>If you use <strong>Obtainium</strong> on Android, add <code>https://github.com/Enrique179/hypr-music-player</code> to receive future updates automatically.</span>
+            <button class="copy-btn" id="copy-obt" type="button">copy URL</button>
+          </div>
+        </details>
+      </section>
+
+      <!-- Indexable FAQ section -->
+      <section class="panel reveal" id="faq">
+        <h2 class="panel-title">[6:faq · frequently asked questions]</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Does it work 100% offline with no accounts?</summary>
+            <p class="faq-body">Yes. Your local library, Rust audio engine, 10-band EQ, 3D binaural audio, 11 visualizers, 6 offline moods, and interactive pet all run <strong>100% offline</strong> with zero accounts or backend servers. Network access is only used if you download from YouTube, fetch optional metadata/covers, or watch optional ads.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why does Android show “Install unknown apps”? Is it safe?</summary>
+            <p class="faq-body">Android displays that standard prompt for any APK installed outside Google Play Store. The official APK comes straight from <strong>GitHub Releases</strong>, is cryptographically signed, and you can verify its official <strong>SHA-256</strong> checksum in the install section above before opening it.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Which audio formats work and what does the Rust engine do?</summary>
+            <p class="faq-body">It decodes <strong>MP3, FLAC, WAV, M4A/AAC, ALAC, OGG, Opus, AIFF, and MKV/WebM</strong> via a native 32-bit float Rust engine (<code>symphonia</code> + <code>libopus</code> + Oboe), featuring sinc resampling, gapless playback, 10-band EQ, Mid/Side clarity DSP, optional EBU R128 loudness leveling, and a lookahead peak limiter.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do I need headphones for 3D binaural audio?</summary>
+            <p class="faq-body">Yes, <code>6:3d</code> is built for wired or Bluetooth headphones. It splits tracks in real time into <strong>4 DSP stems</strong> —vocals, drums, bass, and other— without heavy AI models, and applies interaural delay, head shadow, and 360° room reverb as you drag each orb.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is it really free? How do coins and ad-free passes work?</summary>
+            <p class="faq-body">It is <strong>100% free</strong> with zero real-money purchases. It has a discreet bottom banner and virtual coins earned by opening the app daily, listening to tracks, or watching optional rewarded videos. Spend coins to create custom pets, unlock gallery slots, or redeem a <strong>12h ad-free pass for 150 ◎</strong> (stackable up to 48h).</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I update without losing my pets or coins?</summary>
+            <p class="faq-body">Just install the latest APK right over your existing version from this page, or add <code>https://github.com/Enrique179/hypr-music-player</code> in <strong>Obtainium</strong> for automatic updates. Your library, listening stats, custom pets, and coins stay intact.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>HYpr Music Player · Rust + Kotlin/Compose</span>
+      <div class="footer-links">
+        <a href="../" hreflang="es" lang="es">Español</a>
+        <a href="https://enrique179.itch.io/hypr-music-player" target="_blank" rel="noopener noreferrer">itch.io</a>
+        <a href="https://enrique179.github.io/hypr-music-player-privacy/" target="_blank" rel="noopener noreferrer">privacy</a>
+        <a href="mailto:hyprmusicplayer@gmail.com">hyprmusicplayer@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Mobile sticky dock on scroll -->
+  <div class="mobile-dock" id="mobile-dock" aria-label="Quick download">
+    <div class="dock-info">
+      <strong>HYpr Music Full</strong>
+      <span id="dock-meta">Android 8.0+ · Free</span>
+    </div>
+    <a class="btn btn-primary dock-btn" id="dock-dl" href="https://github.com/Enrique179/hypr-music-player/releases/latest/download/HYprMusicFull-v1.0.0.apk">
+      ⬇ APK · v1.0.0
+    </a>
+  </div>
+
+  <script>
+    (() => {
+      const CAPTIONS = [
+        "<strong>2:play</strong> · Live beat-synced visualizer &amp; reacting mascot",
+        "<strong>1:lib</strong> · Fast local library with search &amp; mood filters",
+        "<strong>3:mood</strong> · 6 offline moods + mascot waving hello",
+        "<strong>4:pet</strong> · Coins, rewards, pet gallery &amp; custom creators",
+        "<strong>6:3d</strong> · Binaural 4-stem radar (vocals, drums, bass &amp; other)"
+      ];
+
+      const dlBtn = document.getElementById("dl-btn");
+      const dockDl = document.getElementById("dock-dl");
+      const mobileDock = document.getElementById("mobile-dock");
+      const copyBtn = document.getElementById("copy-sha");
+      const copyObt = document.getElementById("copy-obt");
+      const shareBtn = document.getElementById("share-btn");
+      const langBanner = document.getElementById("lang-banner");
+      const langClose = document.getElementById("lang-close");
+      let idx = 0;
+
+      // 0. Non-intrusive Spanish suggestion if browser is set to Spanish (no auto-redirect)
+      try {
+        const dismissed = sessionStorage.getItem("hypr-lang-dismiss") === "1";
+        const navLang = navigator.language || "en";
+        if (!dismissed && /^es\b/i.test(navLang)) {
+          langBanner.classList.add("show");
+        }
+        langClose.addEventListener("click", () => {
+          langBanner.classList.remove("show");
+          sessionStorage.setItem("hypr-lang-dismiss", "1");
+        });
+      } catch (_) {}
+
+      // 1. Auto-update version/size from latest GitHub Release
+      fetch("https://api.github.com/repos/Enrique179/hypr-music-player/releases/latest")
+        .then(r => r.ok ? r.json() : null)
+        .then(rel => {
+          if (!rel || !rel.assets) return;
+          const apk = rel.assets.find(a => a.name && a.name.endsWith(".apk"));
+          if (!apk) return;
+          const allowedPrefix = "https://github.com/Enrique179/hypr-music-player/releases/download/";
+          if (typeof apk.browser_download_url !== "string" || !apk.browser_download_url.startsWith(allowedPrefix)) return;
+          const ver = rel.tag_name || "v1.0.0";
+          const sizeMb = (apk.size / (1024 * 1024)).toFixed(2);
+          dlBtn.href = apk.browser_download_url;
+          dockDl.href = apk.browser_download_url;
+          dlBtn.textContent = `⬇ Download APK · ${ver}`;
+          dockDl.textContent = `⬇ APK · ${ver}`;
+          document.getElementById("dl-ver").textContent = ver;
+          document.getElementById("bar-ver").textContent = ver;
+          document.getElementById("dl-size").textContent = `${sizeMb} MB`;
+          document.getElementById("sha-label").textContent = `Official SHA-256 (${ver})`;
+        })
+        .catch(() => {});
+
+      // 2. Interactive screenshot carousel (click + touch swipe)
+      const imgs = Array.from(document.querySelectorAll(".shot-img"));
+      const tabs = Array.from(document.querySelectorAll(".shot-tab"));
+      const captionEl = document.getElementById("shot-caption");
+      let autoTimer = null;
+
+      const showShot = (next, userAction = false) => {
+        idx = (next + imgs.length) % imgs.length;
+        imgs.forEach((im, i) => im.classList.toggle("active", i === idx));
+        tabs.forEach((tb, i) => {
+          const active = i === idx;
+          tb.classList.toggle("active", active);
+          tb.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        captionEl.innerHTML = CAPTIONS[idx];
+        if (userAction && autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+      };
+
+      tabs.forEach(tb => tb.addEventListener("click", () => showShot(Number(tb.dataset.i), true)));
+      document.getElementById("shot-prev").addEventListener("click", () => showShot(idx - 1, true));
+      document.getElementById("shot-next").addEventListener("click", () => showShot(idx + 1, true));
+
+      const frame = document.getElementById("phone-frame");
+      let startX = 0;
+      frame.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, { passive: true });
+      frame.addEventListener("touchend", e => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 36) showShot(dx < 0 ? idx + 1 : idx - 1, true);
+      }, { passive: true });
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        autoTimer = setInterval(() => showShot(idx + 1, false), 4500);
+      }
+
+      // 3. Copy SHA-256, Obtainium URL, and Share button
+      const flashCopied = (btn, orig, ok) => {
+        btn.textContent = ok;
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      };
+
+      copyBtn.addEventListener("click", () => {
+        const txt = document.getElementById("sha-val").textContent.trim();
+        navigator.clipboard?.writeText(txt).then(() => flashCopied(copyBtn, "copy", "✓ copied"));
+      });
+
+      copyObt.addEventListener("click", () => {
+        navigator.clipboard?.writeText("https://github.com/Enrique179/hypr-music-player")
+          .then(() => flashCopied(copyObt, "copy URL", "✓ copied"));
+      });
+
+      shareBtn.addEventListener("click", () => {
+        const shareUrl = "https://enrique179.github.io/hypr-music-player/en/";
+        const shareData = {
+          title: "HYpr Music Full — Offline Android Music Player",
+          text: "Hyprland-styled offline Android music player with a 32-bit Rust audio engine, 3D binaural radar, 11 visualizers & a floating chibi pet:",
+          url: shareUrl
+        };
+        if (navigator.share) {
+          navigator.share(shareData).catch(() => {});
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(shareUrl).then(() => flashCopied(shareBtn, "↗ share", "✓ link copied"));
+        }
+      });
+
+      // 4. Highlight active section in top waybar
+      const wsLinks = Array.from(document.querySelectorAll(".ws-chip"));
+      const sections = wsLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY + 120;
+        let cur = sections[0];
+        for (const s of sections) if (s.offsetTop <= y) cur = s;
+        wsLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${cur.id}`));
+      }, { passive: true });
+
+      // 5. Progressive reveal (only for below-the-fold panels) + mobile dock
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(en => {
+            if (en.isIntersecting) {
+              en.target.classList.add("visible");
+              io.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll(".reveal").forEach(el => {
+          if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
+            el.classList.add("reveal-pending");
+            io.observe(el);
+          }
+        });
+      }
+
+      if ("IntersectionObserver" in window) {
+        const dockIo = new IntersectionObserver(entries => {
+          entries.forEach(en => mobileDock.classList.toggle("show", !en.isIntersecting));
+        }, { threshold: 0 });
+        dockIo.observe(dlBtn);
+      }
+
+      // Desktop arrow-key carousel navigation
+      document.addEventListener("keydown", e => {
+        if (e.key === "ArrowLeft") showShot(idx - 1, true);
+        else if (e.key === "ArrowRight") showShot(idx + 1, true);
+      });
+    })();
+  </script>
+</body>
+</html>
